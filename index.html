@@ -2,669 +2,797 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Revisão V2 — Fisiopatologia I</title>
 <style>
 :root{
-  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2b313d;
-  --txt:#e8eaef; --dim:#9aa3b2; --acc:#e53935; --acc2:#4caf50;
-  --warn:#ffb300; --blue:#42a5f5;
+  --bg:#fbfbfa; --card:#fff; --ink:#15171a; --soft:#6b7280; --line:#e6e6e3;
+  --hi:#d93025; --ok:#1b7f3b; --warn:#b06000; --blue:#1a5fb4;
+  --hiBg:#fdeceb; --okBg:#eaf6ed; --warnBg:#fdf3e3; --blueBg:#eaf1fb;
+  --r:14px;
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
-header{position:sticky;top:0;z-index:50;background:#12141a;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-header h1{font-size:17px;margin:0;font-weight:700}
-header h1 span{color:var(--acc)}
-.timer{margin-left:auto;display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
-.timer b{font-size:18px;color:var(--warn)}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:8px;padding:7px 12px}
-button:hover{border-color:var(--acc)}
-nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px;background:#12141a;border-bottom:1px solid var(--line);position:sticky;top:59px;z-index:49}
-nav button{font-size:13px;padding:6px 11px;border-radius:20px}
-nav button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-main{max-width:980px;margin:0 auto;padding:22px 18px 90px}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e0f11;--card:#17191c;--ink:#edeef0;--soft:#9aa0a8;--line:#272a2e;
+  --hiBg:#2c1716;--okBg:#15261a;--warnBg:#2a2010;--blueBg:#121e2e;
+  --hi:#ff6b5e;--ok:#5bc07d;--warn:#e8a33d;--blue:#6aa9f0;}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  font-size:16px;line-height:1.65;padding-bottom:environment(safe-area-inset-bottom)}
+
+/* ---------- TOPO ---------- */
+.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:14px 18px 10px;display:flex;align-items:center;gap:12px}
+.top h1{font-size:15px;font-weight:800;margin:0;letter-spacing:-.01em;flex:1}
+.top h1 em{font-style:normal;color:var(--hi)}
+.clock{display:flex;align-items:center;gap:8px}
+.clock b{font-size:16px;font-variant-numeric:tabular-nums;font-weight:800}
+.ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.ghost:active{transform:scale(.97)}
+
+/* ---------- ABAS ---------- */
+.tabs{position:sticky;top:53px;z-index:39;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--soft);
+  border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---------- LAYOUT ---------- */
+main{max-width:720px;margin:0 auto;padding:22px 18px 120px}
 section{display:none}
-section.on{display:block;animation:f .25s ease}
-@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-h2{font-size:23px;margin:4px 0 6px;border-left:4px solid var(--acc);padding-left:11px}
-h3{font-size:17px;margin:26px 0 8px;color:var(--acc2)}
-h4{font-size:15px;margin:18px 0 6px;color:var(--blue)}
-.lead{color:var(--dim);margin:0 0 18px;font-size:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
-.card.g{border-left:3px solid var(--acc2)}
-.card.r{border-left:3px solid var(--acc)}
-.card.y{border-left:3px solid var(--warn)}
-.card.b{border-left:3px solid var(--blue)}
-ul,ol{padding-left:21px;margin:8px 0}
-li{margin:5px 0}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--panel2);color:var(--acc2)}
-code{background:#000;padding:1px 6px;border-radius:5px;font-size:13px;color:var(--warn)}
-.key{color:var(--warn);font-weight:600}
-.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;margin:2px 4px 2px 0;color:var(--dim)}
-/* flashcards */
-.fcbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.fc{perspective:1200px;height:270px;margin:10px 0}
-.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
-.fc.flip .fci{transform:rotateY(180deg)}
-.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
-.fcf{background:linear-gradient(160deg,#1c2029,#14171d)}
-.fcb{background:linear-gradient(160deg,#16251a,#111b14);transform:rotateY(180deg);border-color:#2d4a33}
-.fcf p,.fcb p{margin:0;font-size:16px}
-.fcf small,.fcb small{color:var(--dim);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
-/* quiz */
-.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
-.q .stem{font-size:15px;margin-bottom:12px}
-.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 13px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);font-size:14px}
-.opt:hover{border-color:var(--blue)}
-.opt.ok{background:#17351f;border-color:var(--acc2)}
-.opt.no{background:#3a1a1a;border-color:var(--acc)}
-.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:9px;background:#11151b;border:1px dashed var(--line);font-size:14px}
+section.on{display:block}
+h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+.sub{color:var(--soft);font-size:14px;margin:0 0 26px}
+
+/* bloco = unidade visual separada */
+.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;margin:0 0 18px}
+.blk > :first-child{margin-top:0}
+.blk > :last-child{margin-bottom:0}
+.blk h3{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+.blk h4{font-size:14px;font-weight:800;margin:20px 0 6px;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--soft)}
+.blk p{margin:10px 0}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+/* tag de prioridade */
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+.t1{background:var(--hiBg);color:var(--hi)}
+.t2{background:var(--warnBg);color:var(--warn)}
+.t3{background:var(--okBg);color:var(--ok)}
+.t4{background:var(--blueBg);color:var(--blue)}
+
+ul,ol{padding-left:20px;margin:10px 0}
+li{margin:7px 0}
+li::marker{color:var(--soft)}
+b,strong{font-weight:700}
+.k{background:var(--warnBg);color:var(--warn);font-weight:800;padding:1px 5px;border-radius:5px}
+.x{color:var(--hi);font-weight:800}
+.v{color:var(--ok);font-weight:800}
+
+/* tabela responsiva -> vira lista no celular */
+.tb{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+.tb th,.tb td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;vertical-align:top}
+.tb th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);font-weight:800}
+.tb tr:last-child td{border-bottom:0}
+@media(max-width:600px){
+  .tb,.tb tbody,.tb tr,.tb td{display:block;width:100%}
+  .tb thead{display:none}
+  .tb tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  .tb td{border:0;padding:5px 0}
+  .tb td:before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--soft);font-weight:800;margin-bottom:1px}
+}
+
+/* ---------- PLANO ---------- */
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .t{flex:0 0 62px;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;padding-top:2px}
+.step .d{flex:1}
+.step .d b{display:block;font-size:15px}
+.step .d span{font-size:13.5px;color:var(--soft)}
+
+/* ---------- FLASHCARDS ---------- */
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--soft);
+  border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.deck{position:relative}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:center;
+  cursor:pointer;margin-bottom:14px}
+.fc .meta{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--soft);
+  font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.fc .q{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.fc .a{font-size:15.5px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.fc .hint{font-size:12.5px;color:var(--soft);margin-top:14px}
+.navfc{display:flex;gap:10px}
+.navfc button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:12px;padding:13px;font:inherit;font-weight:700;cursor:pointer}
+.navfc button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{height:4px;background:var(--line);border-radius:4px;margin:0 0 16px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--hi);width:0;transition:width .25s}
+
+/* ---------- QUIZ ---------- */
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.q .n{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.q .stem{font-size:15.5px;font-weight:600;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px;border-radius:11px;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer}
+.opt:active{transform:scale(.995)}
+.opt.ok{background:var(--okBg);border-color:var(--ok);font-weight:600}
+.opt.no{background:var(--hiBg);border-color:var(--hi)}
+.fb{display:none;margin-top:14px;padding:14px 16px;border-radius:11px;background:var(--bg);
+  border:1px solid var(--line);font-size:14.5px}
 .fb.show{display:block}
-.score{position:sticky;bottom:0;background:#12141a;border-top:1px solid var(--line);padding:11px 18px;text-align:center;font-size:14px}
-details{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
-summary{cursor:pointer;font-weight:600;color:var(--blue)}
-.plan{display:grid;gap:10px}
-.plan .blk{display:grid;grid-template-columns:86px 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.plan .blk b{color:var(--warn)}
-.chk{display:flex;align-items:flex-start;gap:9px;margin:6px 0}
-.chk input{margin-top:6px;width:16px;height:16px;accent-color:var(--acc2)}
-@media(max-width:640px){nav{top:92px}header{position:static}nav{position:static}}
+
+/* ---------- RODAPE ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);
+  border-top:1px solid var(--line);padding:11px 18px calc(11px + env(safe-area-inset-bottom));
+  font-size:13px;font-weight:700;text-align:center}
+
+.chk{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok);flex:0 0 auto}
+.chk span{font-size:14.5px}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{padding-bottom:0}
+summary{cursor:pointer;font-weight:800;font-size:15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"＋ ";color:var(--hi);font-weight:800}
+details[open] summary:before{content:"− "}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>REVISÃO <span>V2</span> — Fisiopatologia I</h1>
-  <div class="timer">
-    <span class="pill" id="left">prova em 4h</span>
-    <b id="clk">00:00</b>
-    <button onclick="tog()" id="tb">▶ Pomodoro 25</button>
-    <button onclick="rst()">⟲</button>
-  </div>
-</header>
+<div class="top">
+  <h1>REVISÃO <em>V2</em> · Fisiopatologia I</h1>
+  <div class="clock"><b id="clk">25:00</b>
+  <button class="ghost" id="tb" onclick="tog()">▶</button></div>
+</div>
 
-<nav id="nav"></nav>
+<div class="tabs" id="tabs"></div>
 
 <main>
 
-<!-- ============ PLANO ============ -->
+<!-- ===== 0 · PRIORIDADES ===== -->
 <section id="s0" class="on">
-<h2>Plano de 4 horas</h2>
-<p class="lead">A prova tem 8 objetivas + 3 discursivas (Q4, Q9, Q10). As discursivas valem mais e são previsíveis — priorize-as.</p>
+<h2>O que estudar</h2>
+<p class="sub">Você tem ~4 horas. A ordem abaixo é por <b>peso na prova × chance de cair</b>.</p>
 
-<div class="plan">
-  <div class="blk"><b>0:00–0:45</b><div><strong>Cárie</strong> (aba 2) — é o bloco maior da aula gravada e cai na Q1, Q4 e Q5. Leia e feche com os flashcards de cárie.</div></div>
-  <div class="blk"><b>0:45–1:15</b><div><strong>Semiotécnica</strong> (aba 3) — exame extrabucal, glândulas, ATM, linfonodos. Cai na Q2 e Q7, que são "decoreba de detalhe".</div></div>
-  <div class="blk"><b>1:15–1:45</b><div><strong>Trauma dentário</strong> (aba 4) — a tabela de diferenciação resolve Q6 e a Q10 inteira.</div></div>
-  <div class="blk"><b>1:45–2:20</b><div><strong>Câncer de boca</strong> (aba 5) — Q9 tem 4 itens discursivos. Decore os 4 blocos de resposta.</div></div>
-  <div class="blk"><b>2:20–2:50</b><div><strong>Edentulismo + Saúde Coletiva</strong> (aba 6) — Q3, Q8 e o item "c" da Q4.</div></div>
-  <div class="blk"><b>2:50–3:20</b><div><strong>Flashcards</strong> (aba 7) — passe por todos, marque os que errar e repasse só esses.</div></div>
-  <div class="blk"><b>3:20–3:50</b><div><strong>Simulado</strong> (aba 8) — faça as 8 objetivas sem olhar. Releia só o que errar.</div></div>
-  <div class="blk"><b>3:50–4:00</b><div><strong>Última passada</strong> — aba 9 (cola final). Só os destaques em amarelo.</div></div>
+<div class="blk">
+<span class="tag t1">Prioridade máxima · 3 discursivas</span>
+<h3>1. Trauma dentário · Câncer de boca · Prevenção</h3>
+<p>São as questões <b>4, 9 e 10</b>. Valem mais ponto, têm resposta longa e <b>você já sabe exatamente o que vem</b> — o enunciado está no PDF. Se o tempo acabar, que acabe aqui dentro.</p>
+<ul>
+<li><b>Q10</b> — diferenciar os 6 tipos de trauma + conduta na subluxação de decíduo + orientações aos pais</li>
+<li><b>Q9</b> — 4 itens sobre câncer de boca (etiologia, diagnóstico, conduta, suporte oncológico)</li>
+<li><b>Q4</b> — 2 fatores comuns + 2 condutas individuais + 2 medidas coletivas</li>
+</ul>
 </div>
 
-<h3>Mapa questão → conteúdo</h3>
-<table>
-<tr><th>Questão</th><th>Tema</th><th>Onde estudar</th></tr>
-<tr><td>1 (obj.)</td><td>Exame clínico de cárie e sondagem periodontal</td><td>Cárie + Periodonto</td></tr>
-<tr><td>2 (obj.)</td><td>Exame extrabucal: glândulas, ATM, músculos</td><td>Semiotécnica</td></tr>
-<tr><td>3 (obj.)</td><td>Edentulismo, autonomia e ética na APS</td><td>Edentulismo</td></tr>
-<tr><td><b>4 (disc.)</b></td><td>Fatores comuns + prevenção individual e coletiva</td><td>Cárie + Saúde Coletiva</td></tr>
-<tr><td>5 (obj.)</td><td>Microbiologia bucal (associação de colunas)</td><td>Cárie › Microbiologia</td></tr>
-<tr><td>6 (obj.)</td><td>Classificação de traumatismo (concussão)</td><td>Trauma</td></tr>
-<tr><td>7 (obj.)</td><td>Palpação e semiologia de linfonodos</td><td>Semiotécnica</td></tr>
-<tr><td>8 (obj.)</td><td>Epidemiologia e determinantes do edentulismo</td><td>Edentulismo</td></tr>
-<tr><td><b>9 (disc.)</b></td><td>Câncer de boca: etiologia, diagnóstico, conduta, suporte oncológico</td><td>Câncer de boca</td></tr>
-<tr><td><b>10 (disc.)</b></td><td>Trauma em decíduo: tipos, conduta, orientações</td><td>Trauma</td></tr>
+<div class="blk">
+<span class="tag t2">Alta · cai certo nas objetivas</span>
+<h3>2. Semiotécnica do exame extrabucal</h3>
+<p>Questões <b>2 e 7</b>. É pura <b>decoreba de detalhe</b> — onde se palpa cada glândula, cada músculo, e as características do linfonodo. Rende ponto rápido: 30 minutos resolvem.</p>
+</div>
+
+<div class="blk">
+<span class="tag t2">Alta · base da aula gravada</span>
+<h3>3. Cárie: diagnóstico e atividade</h3>
+<p>Questões <b>1 e 5</b>, e sustenta a Q4. A aula de 56 min é inteira sobre isso. Foque em <b>lesão ativa × inativa</b>, <b>técnica de exame</b> e <b>microbiologia</b> — o resto é contexto.</p>
+</div>
+
+<div class="blk">
+<span class="tag t3">Média · conceitual, fácil de deduzir</span>
+<h3>4. Edentulismo e saúde coletiva</h3>
+<p>Questões <b>3 e 8</b>. As alternativas erradas são sempre os mesmos 4 mitos. Se você souber os mitos, acerta sem estudar a fundo.</p>
+</div>
+
+<div class="blk">
+<span class="tag t4">Baixa · só se sobrar tempo</span>
+<h3>5. Hipóteses da placa, ICDAS, complicações</h3>
+<p>Apareceu na aula mas <b>não há questão direta sobre isso</b> no PDF. Serve como enriquecimento nas discursivas, não como estudo principal.</p>
+</div>
+
+<div class="blk">
+<h3>Cronograma</h3>
+<div class="step"><div class="t">0:00</div><div class="d"><b>Trauma</b><span>Aba Trauma + flashcards do tema</span></div></div>
+<div class="step"><div class="t">0:40</div><div class="d"><b>Câncer de boca</b><span>Decore os 4 blocos de resposta da Q9</span></div></div>
+<div class="step"><div class="t">1:20</div><div class="d"><b>Prevenção (Q4)</b><span>Aba Edentulismo → modelo de resposta</span></div></div>
+<div class="step"><div class="t">1:45</div><div class="d"><b>Semiotécnica</b><span>Glândulas, músculos, linfonodos, sondagem</span></div></div>
+<div class="step"><div class="t">2:15</div><div class="d"><b>Cárie</b><span>Ativa × inativa, técnica de exame, microbiologia</span></div></div>
+<div class="step"><div class="t">2:50</div><div class="d"><b>Flashcards — todos</b><span>Marque os que errar e repasse só esses</span></div></div>
+<div class="step"><div class="t">3:20</div><div class="d"><b>Simulado</b><span>8 objetivas sem consultar</span></div></div>
+<div class="step"><div class="t">3:50</div><div class="d"><b>Cola final</b><span>Só os 20 pontos em negrito</span></div></div>
+</div>
+
+<div class="blk">
+<h3>Mapa: questão → tema</h3>
+<table class="tb">
+<thead><tr><th>Q</th><th>Tema</th><th>Peso</th></tr></thead>
+<tbody>
+<tr><td data-l="Q">1</td><td data-l="Tema">Exame clínico de cárie e sondagem</td><td data-l="Peso">objetiva</td></tr>
+<tr><td data-l="Q">2</td><td data-l="Tema">Glândulas, ATM e músculos</td><td data-l="Peso">objetiva</td></tr>
+<tr><td data-l="Q">3</td><td data-l="Tema">Edentulismo e ética na APS</td><td data-l="Peso">objetiva</td></tr>
+<tr><td data-l="Q">4</td><td data-l="Tema"><b>Fatores comuns + prevenção</b></td><td data-l="Peso"><b class="x">discursiva</b></td></tr>
+<tr><td data-l="Q">5</td><td data-l="Tema">Microbiologia bucal</td><td data-l="Peso">objetiva</td></tr>
+<tr><td data-l="Q">6</td><td data-l="Tema">Classificação do trauma</td><td data-l="Peso">objetiva</td></tr>
+<tr><td data-l="Q">7</td><td data-l="Tema">Linfonodos cervicais</td><td data-l="Peso">objetiva</td></tr>
+<tr><td data-l="Q">8</td><td data-l="Tema">Determinantes do edentulismo</td><td data-l="Peso">objetiva</td></tr>
+<tr><td data-l="Q">9</td><td data-l="Tema"><b>Câncer de boca (4 itens)</b></td><td data-l="Peso"><b class="x">discursiva</b></td></tr>
+<tr><td data-l="Q">10</td><td data-l="Tema"><b>Trauma em decíduo (3 itens)</b></td><td data-l="Peso"><b class="x">discursiva</b></td></tr>
+</tbody>
 </table>
+</div>
 </section>
 
-<!-- ============ CARIE ============ -->
+<!-- ===== 1 · TRAUMA ===== -->
 <section id="s1">
-<h2>Cárie dentária</h2>
-<p class="lead">Conteúdo central da aula gravada: o que é → etiologia → fisiopatologia → diagnóstico → tratamento → prevenção.</p>
+<h2>Trauma dentário</h2>
+<p class="sub">Questão 6 (objetiva) + Questão 10 inteira. <b>Comece por aqui.</b></p>
 
-<h3>1. O que é</h3>
-<div class="card b">
+<div class="blk">
+<span class="tag t1">O que mais cai</span>
+<h3>Diferenciar os 6 tipos</h3>
+<p>Toda a questão gira em torno de três perguntas: <b>o dente saiu do lugar?</b> · <b>está mole?</b> · <b>sangra no sulco?</b></p>
+<table class="tb">
+<thead><tr><th>Tipo</th><th>Deslocou</th><th>Mobilidade</th><th>Sinal típico</th></tr></thead>
+<tbody>
+<tr><td data-l="Tipo"><b>Concussão</b></td><td data-l="Deslocou">Não</td><td data-l="Mobilidade">Normal</td><td data-l="Sinal"><b>Dor à percussão</b>, sem sangramento</td></tr>
+<tr><td data-l="Tipo"><b>Subluxação</b></td><td data-l="Deslocou">Não</td><td data-l="Mobilidade"><b>Aumentada</b></td><td data-l="Sinal"><b>Sangramento no sulco gengival</b></td></tr>
+<tr><td data-l="Tipo"><b>Luxação extrusiva</b></td><td data-l="Deslocou">Sim — <b>para fora</b>, no eixo</td><td data-l="Mobilidade">Muito aumentada</td><td data-l="Sinal">Dente "alongado"; espaço periodontal aumentado</td></tr>
+<tr><td data-l="Tipo"><b>Luxação lateral</b></td><td data-l="Deslocou">Sim — <b>vestíbulo-lingual</b></td><td data-l="Mobilidade"><b>Travado</b></td><td data-l="Sinal"><b>Som metálico</b>; oclusão alterada; fratura óssea</td></tr>
+<tr><td data-l="Tipo"><b>Luxação intrusiva</b></td><td data-l="Deslocou">Sim — <b>para dentro</b> do osso</td><td data-l="Mobilidade">Imóvel</td><td data-l="Sinal">Coroa encurtada; risco ao germe do permanente</td></tr>
+<tr><td data-l="Tipo"><b>Avulsão</b></td><td data-l="Deslocou"><b>Saiu por completo</b></td><td data-l="Mobilidade">—</td><td data-l="Sinal">Alvéolo vazio; emergência real</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="blk">
+<span class="tag t1">Pegadinhas da Q6</span>
+<h3>Trocas que a prova faz</h3>
 <ul>
-<li>Doença <span class="key">crônica, multifatorial, biofilme-dependente e açúcar-dependente</span> — não é uma infecção clássica transmissível.</li>
-<li>Doença <span class="key">mais prevalente do mundo</span>; atinge quase 100% dos adultos e concentra-se em grupos de baixo nível socioeconômico.</li>
-<li>É <strong>facilmente evitável</strong>, mas sua prevalência não caiu significativamente nos últimos 30 anos.</li>
-<li>Distinguir: <code>cárie</code> = o processo/doença; <code>lesão de cárie</code> = o sinal clínico resultante (a mancha ou a cavidade).</li>
+<li><span class="x">Errado:</span> "subluxação = deslocamento para fora do alvéolo" → isso é <b>extrusão</b></li>
+<li><span class="x">Errado:</span> "avulsão = impacto leve com dente firme" → isso é <b>concussão</b></li>
+<li><span class="x">Errado:</span> "luxação intrusiva = saída completa" → isso é <b>avulsão</b></li>
+<li><span class="x">Errado:</span> "incisivos inferiores são os mais acometidos" → são os <b>centrais superiores</b></li>
 </ul>
 </div>
 
-<h3>2. Etiologia — as três hipóteses da placa</h3>
-<table>
-<tr><th>Hipótese</th><th>O que diz</th></tr>
-<tr><td>Placa <b>específica</b></td><td>Apenas bactérias específicas causam a doença (S. mutans, S. sobrinus, Lactobacillus).</td></tr>
-<tr><td>Placa <b>inespecífica</b></td><td>A cárie resulta da atividade metabólica global da microbiota do biofilme, não de uma espécie só. Prova: há cárie sem S. mutans.</td></tr>
-<tr><td>Placa <b>ecológica</b> <span class="key">(aceita hoje)</span></td><td>A cárie resulta de uma <strong>mudança ecológica</strong> no biofilme: açúcar frequente → meio ácido → seleciona espécies acidogênicas/acidúricas e elimina as benignas (disbiose).</td></tr>
-</table>
-<div class="card y"><strong>Se cair "qual a hipótese atualmente aceita?" → ecológica.</strong> Frase-chave: o biofilme é <em>normalmente comensal</em> e se transforma em acidogênico/acidúrico/cariogênico pelo consumo frequente de açúcares.</div>
-
-<h3>3. Microbiologia bucal (cai na Q5)</h3>
-<table>
-<tr><th>Agente / estrutura</th><th>Papel</th></tr>
-<tr><td><b>Película adquirida do esmalte</b></td><td>Camada <strong>acelular</strong> de glicoproteínas salivares que recobre o dente limpo; base para a adesão das primeiras bactérias. Não é bactéria.</td></tr>
-<tr><td><b>Streptococcus mutans</b></td><td>Principal associado ao <strong>início</strong> da cárie; converte sacarose em ácidos → desmineralização. Acidogênico e acidúrico.</td></tr>
-<tr><td><b>Lactobacillus</b></td><td>Associado à <strong>progressão</strong> de lesões avançadas (dentina).</td></tr>
-<tr><td><b>Streptococcus salivarius</b></td><td>Comensal predominante no <strong>dorso da língua</strong> e na saliva; associado à saúde bucal.</td></tr>
-<tr><td><b>Porphyromonas gingivalis</b></td><td>Anaeróbia do biofilme <strong>subgengival</strong>; periodontite e destruição óssea. (Complexo vermelho, com T. forsythia e T. denticola.)</td></tr>
-<tr><td><b>Candida albicans</b></td><td>Fungo oportunista: candidíase ("sapinho") e <strong>estomatite protética</strong>.</td></tr>
-</table>
-
-<h3>4. Fisiopatologia — des/remineralização</h3>
-<div class="card">
-<ol>
-<li>Carboidratos fermentáveis → bactérias produzem <strong>ácidos orgânicos (principalmente láctico)</strong>.</li>
-<li>Queda do pH na fase fluida do biofilme → <strong>desmineralização da subsuperfície</strong> (a camada superficial fica relativamente intacta).</li>
-<li>Aumenta a porosidade do esmalte; cálcio e fosfato liberados acumulam-se na superfície e podem protegê-la; o <strong>flúor disponível favorece a remineralização</strong>.</li>
-<li>A saliva tampona e devolve o pH à neutralidade entre as exposições.</li>
-<li>Se o desafio ácido é <strong>frequente e persistente</strong>, a perda mineral supera o ganho → lesão subsuperficial → <span class="key">mancha branca</span> clinicamente visível.</li>
-<li>Mancha branca pode ser <strong>revertida ou interrompida</strong>. Se progride: microcavidades → cavidade macroscópica (ICDAS 5–6). Mesmo cavitada, o processo pode ser interrompido — a cavidade é que permanece.</li>
-</ol>
-</div>
-<div class="card y">Pegadinha clássica: a cárie <strong>não começa na superfície</strong> — a desmineralização é <strong>subsuperficial</strong>, com camada superficial aparentemente íntegra.</div>
-
-<h3>5. Diagnóstico</h3>
-<h4>Técnica de exame (resposta da Q1)</h4>
-<div class="card g">
-<ul>
-<li><span class="key">Profilaxia prévia</span> (remover biofilme) + <span class="key">iluminação adequada</span> + <span class="key">secagem com jato de ar ~5 s</span>.</li>
-<li>Avaliar <strong>brilho</strong> e <strong>rugosidade</strong> da superfície.</li>
-<li><strong>Nunca</strong> usar sonda exploradora de ponta afiada sob pressão em sulcos e fissuras: rompe a camada superficial remineralizável e produz lesão iatrogênica. Usar sonda <strong>de ponta romba/esférica (OMS)</strong> com pressão leve.</li>
-</ul>
+<div class="blk">
+<span class="tag t2">Decore</span>
+<h3>Predisponentes e armazenamento</h3>
+<p><b>Fatores anatômicos:</b> <span class="k">overjet aumentado</span> (trespasse horizontal acentuado) e <span class="k">incompetência labial</span>.</p>
+<p><b>Dentes mais atingidos:</b> incisivos centrais superiores. <b>Picos:</b> 1–3 anos (decíduos) e 8–12 anos (permanentes).</p>
+<hr>
+<p><b>Dente avulsionado — meio de conservação:</b> leite frio · soro fisiológico · solução de Hank · saliva. <span class="x">Nunca água</span> (hipotônica, destrói o ligamento periodontal).</p>
+<p><span class="k">Decíduo avulsionado NÃO se reimplanta</span> — risco ao germe do permanente.</p>
 </div>
 
-<h4>Lesão ATIVA x INATIVA</h4>
-<table>
-<tr><th>Critério</th><th>Ativa</th><th>Inativa (paralisada)</th></tr>
-<tr><td>Cor</td><td>Branca opaca / esbranquiçada</td><td>Branca brilhante, marrom ou escurecida</td></tr>
-<tr><td>Brilho</td><td><b>Fosca</b></td><td><b>Brilhante</b></td></tr>
-<tr><td>Textura</td><td><b>Áspera</b> à sonda romba</td><td><b>Lisa</b></td></tr>
-<tr><td>Localização</td><td>Área de estagnação de placa (margem gengival, sulcos)</td><td>Fora de área de estagnação</td></tr>
-<tr><td>Biofilme</td><td>Presente, espesso</td><td>Ausente</td></tr>
-<tr><td>Sangramento gengival à sondagem</td><td>Presente</td><td>Ausente</td></tr>
-</table>
+<div class="blk">
+<span class="tag t1">Modelo de resposta · Q10</span>
+<h3>Criança de 3 anos, sangramento gengival em incisivo decíduo</h3>
 
-<h4>Métodos complementares</h4>
-<p><span class="pill">visual-tátil (padrão, mais simples)</span><span class="pill">radiografias interproximais/bitewing</span><span class="pill">FOTI — transiluminação por fibra óptica</span><span class="pill">DIFOTI — digital</span><span class="pill">fluorescência a laser</span><span class="pill">fluorescência induzida por luz</span></p>
-<div class="card b"><b>ICDAS</b> — Sistema Internacional de Detecção e Avaliação de Cáries. Classifica a lesão em categorias (0 a 6): quanto maior o código, mais avançada. ICDAS 1–2 = alterações em esmalte; 3 = microcavidade; 5–6 = cavidade macroscópica em dentina. Serve para <strong>acompanhar a progressão</strong> e padronizar o diagnóstico.</div>
-
-<h3>6. Tratamento / gestão</h3>
-<div class="card g">
-<b>Os 6 objetivos do manejo:</b>
-<ol>
-<li>Detectar lesões iniciais</li><li>Determinar a atividade da lesão</li><li>Avaliar o risco de cárie</li>
-<li>Prevenir novas lesões</li><li>Preservar tecido dentário</li><li>Manter os dentes pelo maior tempo possível</li>
-</ol>
-</div>
-<div class="card">
-<b>Regra de ouro:</b> primeiro <strong>não invasivo</strong> (remineralização, controle de biofilme, selamento); lesões cavitadas devem ser <strong>interrompidas ou controladas</strong> por abordagem <strong>minimamente invasiva</strong>. Reparar restauração defeituosa em vez de substituir.
-<br><br><b>Tratar sem obturar quando:</b>
-<ul>
-<li>lesões de mancha branca, incluindo oclusais iniciais;</li>
-<li>lesões proximais limitadas ao esmalte ou que atingem apenas a dentina externa na radiografia interproximal;</li>
-<li>lesões radiculares superficiais (cavitadas ou não) alcançáveis pela escova/limpeza;</li>
-<li>lesão recorrente adjacente a restauração que esteja <strong>higienizável</strong>.</li>
-</ul>
-</div>
-<div class="card y"><b>Quando restaurar?</b> Consenso: a lesão cavitada <strong>não higienizável</strong> não pode ser tratada só com remoção de biofilme — precisa de intervenção. Critério central: a lesão é <strong>higienizável</strong> ou não? E está <strong>ativa</strong>? Lesões ICDAS ≥3 visíveis em dentina na radiografia interproximal → tratamento invasivo.</div>
-
-<h3>7. Diagnóstico diferencial, prognóstico e complicações</h3>
-<div class="card">
-<b>Diferencial:</b> defeitos de desenvolvimento — hipoplasia, hipomineralização, fluorose dentária, amelogênese e dentinogênese imperfeitas — e desgastes mecânicos/químicos (erosão, abrasão, atrição).<br><br>
-<b>Prognóstico:</b> depende da saúde do paciente, da higiene bucal e da extensão/gravidade da lesão. Lesão inicial → reversível com prevenção + mínima intervenção. Estágio moderado com perda de dentina → restaurar.<br><br>
-<b>Complicações (sequência clássica):</b> pulpite → necrose → periodontite apical → abscesso periapical → granuloma → cisto periapical → celulite → <strong>angina de Ludwig</strong> → osteomielite. Pode comprometer vias aéreas e representar risco de vida.
-</div>
-
-<h3>8. Estratégias de prevenção</h3>
-<table>
-<tr><th>Medida</th><th>Como age</th></tr>
-<tr><td><b>Higiene bucal meticulosa</b></td><td>Remoção diária do biofilme com escova + fio dental — considerada o melhor método preventivo, já que a cárie não progride sem biofilme.</td></tr>
-<tr><td><b>Flúor tópico</b></td><td>Inibe a desmineralização e promove a remineralização formando cristais de <strong>fluorapatita</strong>, mais resistentes ao ácido. Vias: água fluoretada, dentifrício fluoretado, enxaguatório, géis e vernizes profissionais.</td></tr>
-<tr><td><b>Selantes de fóssulas e fissuras</b></td><td>Fóssulas e fissuras têm morfologia <strong>não higienizável</strong> → são os locais mais suscetíveis à cárie inicial. O selante é barreira mecânica que priva os microrganismos de açúcar.</td></tr>
-<tr><td><b>Xilitol</b></td><td>Adoçante <strong>não cariogênico e anticariogênico</strong>; substitui a sacarose, que é o principal culpado alimentar.</td></tr>
-</table>
-</section>
-
-<!-- ============ SEMIOTECNICA ============ -->
-<section id="s2">
-<h2>Semiotécnica — exame extrabucal</h2>
-<p class="lead">Base das questões 2 e 7. É conteúdo de detalhe: decore as localizações e as características.</p>
-
-<h3>Glândulas salivares maiores</h3>
-<table>
-<tr><th>Glândula</th><th>Ducto</th><th>Como examinar</th></tr>
-<tr><td><b>Parótida</b></td><td>Stenon / Stensen — desemboca na mucosa jugal, em frente ao <strong>2º molar superior</strong></td><td>Palpação <strong>pré-auricular e sobre o ramo mandibular</strong> + inspeção intrabucal do ducto, ordenhando para ver o fluxo salivar</td></tr>
-<tr><td><b>Submandibular</b></td><td>Wharton — assoalho bucal, carúnculas sublinguais</td><td>Palpação <strong>bimanual</strong> (um dedo intrabucal no assoalho, outra mão extrabucal abaixo da mandíbula)</td></tr>
-<tr><td><b>Sublingual</b></td><td>Ductos de Rivinus / Bartholin</td><td>Palpação <strong>bimanual</strong> do assoalho — <span class="key">não é examinada só por palpação extrabucal</span></td></tr>
-</table>
-<div class="card y">Pegadinha da Q2: dizer que a <strong>sublingual</strong> é examinada "exclusivamente por palpação extrabucal abaixo do mento" está <strong>errado</strong> — é bimanual.</div>
-
-<h3>ATM e musculatura</h3>
-<div class="card">
-<ul>
-<li><b>ATM:</b> palpação pré-auricular e intra-auricular em repouso e durante abertura/fechamento; avaliar amplitude, desvios e deflexões.</li>
-<li><b>Ausculta com estetoscópio</b> na região pré-auricular <span class="key">é válida e recomendada</span> — estalidos e crepitações são <strong>achados patológicos com valor diagnóstico</strong> (deslocamento de disco, degeneração), não fisiológicos.</li>
-<li><b>Masseter:</b> palpação bidigital/extrabucal, do arco zigomático ao ângulo da mandíbula.</li>
-<li><b>Temporal:</b> palpação <strong>extrabucal</strong> na fossa temporal (feixes anterior, médio e posterior); o tendão pode ser palpado intrabucalmente na borda anterior do ramo.</li>
-<li><b>Pterigoideo medial:</b> palpação <strong>intrabucal</strong>, na face interna do ângulo mandibular (e extrabucal no ângulo inferior) — <span class="key">não sobre o arco zigomático</span>.</li>
-<li><b>Pterigoideo lateral:</b> avaliado principalmente por <strong>manobra funcional</strong> (resistência à protrusão/lateralidade) — palpação direta é discutível.</li>
-</ul>
-</div>
-
-<h3>Linfonodos cervicais</h3>
-<div class="card">
-<b>Técnica:</b> paciente sentado, com a <strong>cabeça levemente fletida e inclinada para o lado examinado</strong> (relaxa o esternocleidomastóideo). <span class="key">Nunca em hiperextensão</span>, que tensiona os músculos e esconde os linfonodos. Palpação digital, bilateral e comparativa, com movimentos circulares. Cadeias: submentual, submandibular, cervical superficial e <strong>profunda (sim, palpáveis</strong>, deslocando o ECM), supraclavicular.
-</div>
-<table>
-<tr><th>Característica</th><th>Inflamatório / infeccioso</th><th>Suspeito de malignidade</th></tr>
-<tr><td>Dor</td><td><b>Doloroso</b></td><td><b>Indolor</b></td></tr>
-<tr><td>Consistência</td><td>Amolecido / fibroelástico</td><td><b>Endurecido, pétreo</b></td></tr>
-<tr><td>Mobilidade</td><td><b>Móvel</b></td><td><b>Aderido / fixo</b> aos planos profundos</td></tr>
-<tr><td>Evolução</td><td>Aguda, regride com o tratamento</td><td>Crescimento progressivo, persistente</td></tr>
-</table>
-<div class="card r">No caso da Q7 (úlcera labial de 1 mês + linfonodo endurecido, indolor, pouco móvel) → quadro <strong>suspeito de metástase</strong>. A alternativa correta é a que afirma que linfonodos <strong>dolorosos, amolecidos e móveis</strong> indicam processo inflamatório/infeccioso.</div>
-
-<h3>Periodonto — sondagem</h3>
-<div class="card">
-<ul>
-<li>Sonda <strong>milimetrada (Williams, OMS, Carolina do Norte)</strong>, força leve de <span class="key">20 a 25 g</span> (no máximo ~25 g). Força elevada perfura o epitélio juncional e superestima a bolsa.</li>
-<li>Medir <strong>6 sítios por dente</strong>; registrar profundidade de sondagem, recessão, <strong>nível de inserção clínica (NIC)</strong> e sangramento à sondagem.</li>
-<li><b>Gengivite:</b> inflamação <strong>sem</strong> perda de inserção — diagnóstico pelo <strong>sangramento à sondagem</strong> ≥10% dos sítios, edema, eritema. <span class="key">É reversível.</span></li>
-<li><b>Periodontite:</b> <strong>perda de inserção clínica interproximal</strong> detectável em ≥2 dentes não adjacentes + perda óssea radiográfica. Irreversível.</li>
-<li>Mobilidade e perda de inserção <strong>não</strong> fazem parte do diagnóstico de gengivite — pegadinha da Q1.</li>
-</ul>
-</div>
-</section>
-
-<!-- ============ TRAUMA ============ -->
-<section id="s3">
-<h2>Traumatismo dentário</h2>
-<p class="lead">Resolve a Q6 (objetiva) e toda a Q10 (discursiva). A tabela abaixo é o coração do assunto.</p>
-
-<h3>Classificação — lesões dos tecidos de suporte</h3>
-<table>
-<tr><th>Tipo</th><th>Deslocamento</th><th>Mobilidade</th><th>Percussão / sinais</th></tr>
-<tr><td><b>Concussão</b></td><td>Não</td><td>Normal</td><td><b>Dolorosa ao toque/percussão</b>; sem sangramento sulcular</td></tr>
-<tr><td><b>Subluxação</b></td><td>Não</td><td><b>Aumentada</b></td><td>Sensível; <b>sangramento no sulco gengival</b></td></tr>
-<tr><td><b>Luxação extrusiva</b></td><td>Saída <b>parcial</b> do alvéolo, no sentido axial (dente "alongado")</td><td>Muito aumentada</td><td>Sangramento; radiografia mostra espaço periodontal aumentado apicalmente</td></tr>
-<tr><td><b>Luxação lateral</b></td><td>Deslocamento em sentido <b>vestibular/lingual</b>, com fratura do osso alveolar</td><td>Geralmente <b>travado</b>, imóvel</td><td>Som <b>metálico (anquilótico)</b> à percussão; oclusão alterada</td></tr>
-<tr><td><b>Luxação intrusiva</b></td><td>Dente <b>empurrado para dentro</b> do osso alveolar</td><td>Imóvel</td><td>Som metálico; coroa parece encurtada; risco de lesar o germe do permanente</td></tr>
-<tr><td><b>Avulsão</b></td><td><b>Saída completa</b> do dente do alvéolo</td><td>—</td><td>Alvéolo vazio; emergência verdadeira</td></tr>
-</table>
-<div class="card y">Erros clássicos cobrados: trocar <strong>intrusão</strong> por <strong>avulsão</strong>; dizer que subluxação é deslocamento para fora do alvéolo (isso é extrusão); dizer que avulsão é impacto leve com dente firme (isso é concussão).</div>
-
-<h3>Fatores predisponentes e epidemiologia</h3>
-<div class="card">
-<ul>
-<li>Dentes mais acometidos: <span class="key">incisivos centrais superiores</span> (não os inferiores).</li>
-<li>Fatores anatômicos predisponentes: <strong>overjet aumentado (&gt;3–5 mm)</strong> e <strong>incompetência labial</strong> (lábio que não cobre os incisivos).</li>
-<li>Causas mais frequentes: quedas (bicicleta, patinete, atividades recreativas), esportes de contato, acidentes de trânsito, violência.</li>
-<li>Pico: 1–3 anos (decíduos, aprendizado da marcha) e 8–12 anos (permanentes, atividade física).</li>
-</ul>
-</div>
-
-<h3>Armazenamento do dente avulsionado</h3>
-<p>Melhor: <strong>reimplante imediato no local</strong>. Se não for possível: <span class="pill">leite frio</span><span class="pill">soro fisiológico</span><span class="pill">solução de Hank (HBSS)</span><span class="pill">saliva / vestíbulo bucal</span> — <strong>nunca água</strong> (hipotônica, lisa as células do ligamento periodontal). <br><span class="key">Dente decíduo avulsionado NÃO é reimplantado</span> (risco ao germe do sucessor).</p>
-
-<h3>Modelo de resposta — Q10 (criança de 3 anos, sangramento gengival em incisivo decíduo)</h3>
-<details open><summary>a) Diferenciação dos tipos de trauma</summary>
-<p>Usar a tabela acima: descrever concussão (sem deslocamento, sem mobilidade, dor à percussão), subluxação (sem deslocamento, mobilidade aumentada e sangramento sulcular), luxação extrusiva (deslocamento axial parcial para fora), lateral (deslocamento vestíbulo-lingual com travamento e som metálico), intrusiva (deslocamento para dentro do osso) e avulsão (saída completa do alvéolo).</p>
+<details open><summary>a) Diferenciar os tipos de trauma</summary>
+<p>Use a tabela acima. Descreva cada um em uma frase, sempre citando os três critérios: deslocamento, mobilidade e sinais à percussão/sulco.</p>
 </details>
-<details><summary>b) Tipo mais provável e conduta de urgência</summary>
+
+<details><summary>b) Tipo provável e conduta de urgência</summary>
+<p><b>Diagnóstico: <span class="v">subluxação</span></b> — sangramento no sulco gengival <b>sem</b> deslocamento é o achado característico.</p>
 <ul>
-<li><b>Diagnóstico:</b> <span class="key">subluxação</span> — sangramento no sulco gengival sem deslocamento do dente é o achado característico.</li>
-<li><b>Exames:</b> radiografia periapical/oclusal para descartar fratura radicular, deslocamento e avaliar a relação com o germe do permanente; registro fotográfico; testes de percussão e mobilidade (testes de vitalidade são pouco confiáveis em criança pequena).</li>
-<li><b>Conduta:</b> não há necessidade de reposicionamento. Limpeza da área com clorexidina 0,12% em gaze, controle do sangramento, alívio oclusal se houver interferência. <strong>Contenção geralmente não é necessária</strong> na subluxação de decíduo; se houver mobilidade acentuada, contenção flexível por ~2 semanas.</li>
-<li><b>Acompanhamento:</b> retornos em 1 semana, 6–8 semanas, 6 meses e 1 ano, observando sinais de necrose (escurecimento da coroa, fístula, abscesso), reabsorção radicular e alterações no germe do sucessor.</li>
+<li><b>Exames:</b> radiografia periapical/oclusal para descartar fratura radicular e avaliar a relação com o germe do permanente; registro fotográfico; testes de percussão e mobilidade (vitalidade é pouco confiável nessa idade).</li>
+<li><b>Reposicionamento:</b> não é necessário — o dente está na posição.</li>
+<li><b>Conduta:</b> limpeza com clorexidina 0,12% em gaze, controle do sangramento, alívio oclusal se houver interferência.</li>
+<li><b>Contenção:</b> geralmente dispensável na subluxação de decíduo; se a mobilidade for acentuada, contenção flexível por ~2 semanas.</li>
+<li><b>Acompanhamento:</b> 1 semana, 6–8 semanas, 6 meses e 1 ano — observando escurecimento da coroa, fístula, abscesso, reabsorção e alterações no germe do sucessor.</li>
 </ul>
 </details>
+
 <details><summary>c) Orientações aos responsáveis</summary>
 <ul>
-<li><b>Higiene:</b> escovação com escova macia na região, sem traumatizar; clorexidina 0,12% tópica com cotonete 2×/dia por 1 semana.</li>
-<li><b>Alimentação:</b> dieta macia/pastosa e fria por 7–10 dias; evitar morder com os dentes anteriores.</li>
-<li><b>Hábitos:</b> suspender chupeta, mamadeira e sucção digital no período; evitar brinquedos levados à boca.</li>
-<li><b>Prevenção de novos traumas:</b> supervisão em atividades recreativas, uso de protetor bucal em esportes, adequação do ambiente doméstico e escolar.</li>
-<li><b>Sinais de alerta:</b> escurecimento do dente, inchaço, dor espontânea, fístula ou febre → retornar imediatamente.</li>
-<li><b>Retorno:</b> explicar que o acompanhamento é obrigatório mesmo sem sintomas, pois sequelas podem aparecer meses depois e afetar o dente permanente.</li>
+<li><b>Higiene:</b> escova macia na região + clorexidina 0,12% tópica com cotonete, 2× ao dia por 1 semana.</li>
+<li><b>Alimentação:</b> dieta macia e fria por 7–10 dias; não morder com os dentes da frente.</li>
+<li><b>Hábitos:</b> suspender chupeta, mamadeira e sucção digital no período.</li>
+<li><b>Prevenção:</b> supervisão nas brincadeiras, protetor bucal em esportes, adequação do ambiente.</li>
+<li><b>Sinais de alerta:</b> dente escurecido, inchaço, dor espontânea, fístula ou febre → retornar imediatamente.</li>
+<li><b>Retorno:</b> explicar que o acompanhamento é obrigatório mesmo sem sintomas — as sequelas podem surgir meses depois e afetar o permanente.</li>
 </ul>
 </details>
+</div>
 </section>
 
-<!-- ============ CANCER ============ -->
-<section id="s4">
+<!-- ===== 2 · CANCER ===== -->
+<section id="s2">
 <h2>Câncer de boca</h2>
-<p class="lead">Q9 é discursiva com 4 itens. Abaixo, cada item já no formato de resposta.</p>
+<p class="sub">Questão 9, com 4 itens discursivos. <b>Cada item abaixo já é a resposta.</b></p>
 
-<h3>a) Fatores etiológicos e de risco</h3>
-<div class="card r">
+<div class="blk">
+<span class="tag t1">Item a</span>
+<h3>Fatores etiológicos e de risco</h3>
 <ul>
-<li><b>Tabagismo:</b> principal fator. A combustão libera <strong>nitrosaminas, hidrocarbonetos aromáticos policíclicos e benzopireno</strong>, carcinógenos que causam dano direto ao DNA do epitélio. O risco é <strong>dose e tempo-dependente</strong>.</li>
-<li><b>Álcool:</b> o etanol é metabolizado em <strong>acetaldeído</strong>, carcinógeno que lesa o DNA; além disso <strong>desidrata e aumenta a permeabilidade da mucosa</strong>, atuando como solvente que facilita a penetração dos carcinógenos do tabaco, e está associado a desnutrição e deficiência de vitaminas.</li>
-<li><b>Associação dos dois:</b> efeito <span class="key">sinérgico/multiplicativo</span>, não apenas somatório — o risco combinado é muitas vezes maior que a soma dos riscos isolados. É exatamente o perfil do paciente da questão.</li>
-<li><b>Outros:</b> radiação solar/UV (específico para lábio inferior), HPV 16 e 18 (mais ligado à orofaringe), idade &gt;50 anos, sexo masculino, dieta pobre em frutas e vegetais, imunossupressão, trauma crônico (próteses mal adaptadas) e má higiene bucal.</li>
-<li><b>Lesões potencialmente malignas:</b> leucoplasia, eritroplasia (maior risco de transformação), queilite actínica, líquen plano, fibrose submucosa.</li>
+<li><b>Tabagismo</b> — principal fator. A combustão libera <span class="k">nitrosaminas, hidrocarbonetos aromáticos policíclicos e benzopireno</span>, que causam dano direto ao DNA do epitélio. Risco <b>dose e tempo-dependente</b>.</li>
+<li><b>Álcool</b> — o etanol vira <span class="k">acetaldeído</span>, carcinógeno que lesa o DNA. Além disso <b>desidrata e aumenta a permeabilidade da mucosa</b>, funcionando como solvente que facilita a entrada dos carcinógenos do tabaco; associa-se a desnutrição e carência vitamínica.</li>
+<li><b>Os dois juntos</b> — efeito <span class="k">sinérgico / multiplicativo</span>, não somatório. É exatamente o perfil do paciente da questão (35 anos de tabaco + álcool frequente).</li>
+<li><b>Outros:</b> radiação solar/UV (lábio inferior), HPV 16 e 18, idade &gt;50, sexo masculino, dieta pobre em frutas e vegetais, imunossupressão, trauma crônico por prótese, má higiene.</li>
+<li><b>Lesões potencialmente malignas:</b> leucoplasia, <b>eritroplasia</b> (maior risco de transformação), queilite actínica, líquen plano, fibrose submucosa.</li>
 </ul>
 </div>
 
-<h3>b) Sinais de suspeita e investigação diagnóstica</h3>
-<div class="card">
-<b>Sinais de alerta:</b>
+<div class="blk">
+<span class="tag t1">Item b</span>
+<h3>Sinais de suspeita e investigação</h3>
+<h4>Sinais de alerta</h4>
 <ul>
-<li><strong>Úlcera que não cicatriza em mais de 15 dias</strong> (2 semanas) — sinal cardeal;</li>
-<li>bordas <strong>elevadas, evertidas e endurecidas</strong>; base infiltrada;</li>
-<li>áreas <strong>eritroleucoplásicas</strong> (mancha mista vermelha e branca) ao redor;</li>
-<li>sangramento espontâneo, dor tardia, parestesia, mobilidade dentária sem causa periodontal;</li>
-<li>linfonodo cervical endurecido, indolor e aderido;</li>
-<li>localização de risco: <strong>borda lateral e ventre da língua, assoalho bucal, lábio inferior</strong>.</li>
+<li><span class="k">Úlcera que não cicatriza em mais de 15 dias</span> — sinal cardeal</li>
+<li>Bordas <b>elevadas, evertidas e endurecidas</b>; base infiltrada</li>
+<li>Áreas <b>eritroleucoplásicas</b> ao redor (mancha mista vermelha e branca)</li>
+<li>Sangramento espontâneo, dor tardia, parestesia, mobilidade dentária sem causa periodontal</li>
+<li>Linfonodo cervical <b>endurecido, indolor e aderido</b></li>
+<li>Locais de risco: <b>borda lateral e ventre da língua, assoalho bucal, lábio inferior</b></li>
 </ul>
-<b>Investigação:</b>
+<h4>Investigação diagnóstica</h4>
 <ol>
-<li><b>Anamnese:</b> tempo de evolução, hábitos (tabaco, álcool, exposição solar), antecedentes, perda de peso.</li>
-<li><b>Exame clínico:</b> inspeção e <strong>palpação</strong> da lesão (consistência, base, limites, tamanho em mm).</li>
-<li><b>Palpação dos linfonodos cervicais:</b> define suspeita de disseminação regional e muda o estadiamento.</li>
-<li><b>Biópsia</b> com exame <strong>histopatológico</strong> — é o <span class="key">padrão-ouro</span>, o único que fecha o diagnóstico. Incisional em lesões extensas (incluindo borda da lesão e tecido sadio), excisional em lesões pequenas.</li>
-<li>Complementares: exames de imagem para estadiamento (TC/RM), citologia esfoliativa apenas como triagem — nunca substitui a biópsia.</li>
+<li><b>Anamnese</b> — tempo de evolução, tabaco, álcool, exposição solar, perda de peso</li>
+<li><b>Exame clínico</b> — inspeção e <b>palpação</b> da lesão: consistência, base, limites, tamanho</li>
+<li><b>Palpação dos linfonodos cervicais</b> — define suspeita de disseminação e muda o estadiamento</li>
+<li><b>Biópsia + histopatológico</b> — <span class="k">padrão-ouro</span>, o único exame que fecha o diagnóstico. Incisional em lesões extensas (incluindo borda da lesão e tecido sadio), excisional nas pequenas</li>
+<li>Imagem (TC/RM) para estadiamento. Citologia esfoliativa é só triagem — <span class="x">não substitui a biópsia</span></li>
 </ol>
 </div>
 
-<h3>c) Conduta diante de lesão suspeita</h3>
-<div class="card y">
+<div class="blk">
+<span class="tag t1">Item c</span>
+<h3>Conduta e por que não adiar</h3>
 <ul>
-<li><strong>Nunca "observar e esperar" indefinidamente.</strong> Remover o fator traumático óbvio e reavaliar em <strong>no máximo 14 dias</strong>; se a lesão persistir, é mandatório biopsiar ou encaminhar.</li>
-<li>Encaminhar <strong>imediatamente</strong> ao serviço especializado (estomatologia / cirurgia de cabeça e pescoço) quando a lesão for ulcerada persistente, endurecida e com linfonodo suspeito.</li>
-<li><b>Por que não adiar:</b> o carcinoma espinocelular tem crescimento rápido e metástase linfática precoce. O <strong>diagnóstico tardio é o principal determinante do mau prognóstico</strong>: lesões em estágio I/II têm sobrevida em 5 anos acima de 80%, enquanto estágios III/IV caem para menos de 40%, além de exigirem cirurgias mutiladoras. O atraso também é causa de responsabilidade ética e legal do profissional.</li>
-<li>Registrar tudo em prontuário, orientar cessação de tabaco e álcool e garantir que o paciente efetivamente chegue ao serviço de referência (referência e contrarreferência).</li>
+<li><span class="x">Nunca "observar e esperar" indefinidamente.</span> Remova o fator traumático óbvio e reavalie em <b>no máximo 14 dias</b>; se persistir, biopsiar ou encaminhar é obrigatório.</li>
+<li><b>Encaminhamento imediato</b> à estomatologia / cirurgia de cabeça e pescoço diante de lesão ulcerada persistente, endurecida e com linfonodo suspeito.</li>
+<li><b>Justificativa:</b> o carcinoma espinocelular cresce rápido e dá <b>metástase linfática precoce</b>. O diagnóstico tardio é o <span class="k">principal determinante do mau prognóstico</span> — sobrevida em 5 anos cai de mais de 80% (estágios I–II) para menos de 40% (III–IV), além de exigir cirurgias mutiladoras.</li>
+<li>Registrar em prontuário, orientar cessação de tabaco e álcool e <b>garantir que o paciente chegue ao serviço de referência</b> (referência e contrarreferência).</li>
 </ul>
 </div>
 
-<h3>d) Acompanhamento odontológico no tratamento oncológico</h3>
-<table>
-<tr><th>Fase</th><th>Condutas</th></tr>
-<tr><td><b>ANTES</b></td><td>Adequação do meio bucal: exodontia de dentes com prognóstico ruim <strong>no mínimo 14–21 dias antes</strong> da radioterapia; remoção de focos infecciosos; raspagem; restaurações; adaptação de próteses; moldagem para <strong>moldeiras de flúor</strong>; orientação de higiene e dieta.</td></tr>
-<tr><td><b>DURANTE</b></td><td>Controle da <strong>mucosite</strong> (laserterapia de baixa potência — principal recurso preventivo e terapêutico, crioterapia, bochechos sem álcool, analgesia); manejo da <strong>candidíase</strong> (antifúngicos); controle de infecções oportunistas; higiene com escova extramacia; evitar procedimentos invasivos em períodos de <strong>neutropenia e plaquetopenia</strong> (checar hemograma antes).</td></tr>
-<tr><td><b>DEPOIS</b></td><td>Controle da <strong>xerostomia</strong> (saliva artificial, sialogogos, hidratação); <strong>flúor de alta concentração diário por toda a vida</strong> contra a <strong>cárie de radiação</strong> (lesões cervicais e de incisal, rápidas e difusas); <span class="key">evitar exodontias na área irradiada</span> pelo risco de <strong>osteorradionecrose</strong> (se inevitável, antibioticoprofilaxia e/ou oxigenoterapia hiperbárica); fisioterapia para <strong>trismo</strong>; acompanhamento periódico para recidiva e segundo tumor primário.</td></tr>
+<div class="blk">
+<span class="tag t1">Item d</span>
+<h3>Acompanhamento antes, durante e depois</h3>
+<table class="tb">
+<thead><tr><th>Fase</th><th>Condutas</th></tr></thead>
+<tbody>
+<tr><td data-l="Fase"><b>ANTES</b></td><td data-l="Condutas">Adequação do meio bucal; exodontias necessárias com <span class="k">14–21 dias de antecedência</span> da radioterapia; remoção de focos infecciosos; raspagem; restaurações; adaptação de próteses; moldeiras de flúor; orientação de higiene e dieta.</td></tr>
+<tr><td data-l="Fase"><b>DURANTE</b></td><td data-l="Condutas"><b>Mucosite</b> → <span class="k">laserterapia de baixa potência</span>, crioterapia, bochechos sem álcool, analgesia. <b>Candidíase</b> → antifúngicos. Higiene com escova extramacia. Evitar procedimentos invasivos em <b>neutropenia e plaquetopenia</b> — checar hemograma antes.</td></tr>
+<tr><td data-l="Fase"><b>DEPOIS</b></td><td data-l="Condutas"><b>Xerostomia</b> → saliva artificial, sialogogos, hidratação. <b>Cárie de radiação</b> → <span class="k">flúor de alta concentração diário por toda a vida</span>. <span class="x">Evitar exodontia na área irradiada</span> pelo risco de <b>osteorradionecrose</b> (se inevitável: antibioticoprofilaxia e/ou oxigenoterapia hiperbárica). Fisioterapia para trismo. Controle periódico de recidiva e segundo tumor primário.</td></tr>
+</tbody>
 </table>
+</div>
 </section>
 
-<!-- ============ EDENTULISMO ============ -->
+<!-- ===== 3 · SEMIOTECNICA ===== -->
+<section id="s3">
+<h2>Semiotécnica</h2>
+<p class="sub">Questões 2 e 7. <b>Decoreba de detalhe — ponto rápido.</b></p>
+
+<div class="blk">
+<span class="tag t1">Cai na Q2</span>
+<h3>Glândulas salivares maiores</h3>
+<table class="tb">
+<thead><tr><th>Glândula</th><th>Ducto</th><th>Como examinar</th></tr></thead>
+<tbody>
+<tr><td data-l="Glândula"><b>Parótida</b></td><td data-l="Ducto"><b>Stenon / Stensen</b> — desemboca na mucosa jugal, em frente ao <b>2º molar superior</b></td><td data-l="Exame">Palpação <span class="k">pré-auricular + sobre o ramo mandibular</span>, com inspeção intrabucal do ducto para ver o fluxo salivar</td></tr>
+<tr><td data-l="Glândula"><b>Submandibular</b></td><td data-l="Ducto">Wharton — carúnculas sublinguais</td><td data-l="Exame">Palpação <b>bimanual</b></td></tr>
+<tr><td data-l="Glândula"><b>Sublingual</b></td><td data-l="Ducto">Rivinus / Bartholin</td><td data-l="Exame">Palpação <b>bimanual</b> do assoalho — <span class="x">não é só extrabucal</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="blk">
+<span class="tag t2">Cai na Q2</span>
+<h3>ATM e músculos</h3>
+<ul>
+<li><b>Ausculta da ATM</b> com estetoscópio é <span class="v">válida e recomendada</span>. Estalidos e crepitações são achados <b>patológicos</b> com valor diagnóstico — <span class="x">não são fisiológicos</span>.</li>
+<li><b>Masseter</b> — palpação extrabucal/bidigital, do arco zigomático ao ângulo da mandíbula.</li>
+<li><b>Temporal</b> — <span class="k">extrabucal</span>, na fossa temporal (feixes anterior, médio, posterior).</li>
+<li><b>Pterigoideo medial</b> — <span class="k">intrabucal</span>, face interna do ângulo mandibular. <span class="x">Nunca sobre o arco zigomático.</span></li>
+<li><b>Pterigoideo lateral</b> — avaliado por manobra funcional (resistência à protrusão/lateralidade).</li>
+</ul>
+</div>
+
+<div class="blk">
+<span class="tag t1">Cai na Q7</span>
+<h3>Linfonodos cervicais</h3>
+<p><b>Posição:</b> cabeça <span class="k">levemente fletida e inclinada para o lado examinado</span> — relaxa o esternocleidomastóideo. <span class="x">Hiperextensão é erro.</span> Palpação digital, bilateral, comparativa, em movimentos circulares. Os <b>profundos são palpáveis</b>, deslocando o ECM.</p>
+<table class="tb">
+<thead><tr><th>Característica</th><th>Inflamatório</th><th>Maligno</th></tr></thead>
+<tbody>
+<tr><td data-l="Característica">Dor</td><td data-l="Inflamatório"><b>Doloroso</b></td><td data-l="Maligno"><b>Indolor</b></td></tr>
+<tr><td data-l="Característica">Consistência</td><td data-l="Inflamatório">Amolecido</td><td data-l="Maligno"><b>Endurecido, pétreo</b></td></tr>
+<tr><td data-l="Característica">Mobilidade</td><td data-l="Inflamatório"><b>Móvel</b></td><td data-l="Maligno"><b>Aderido / fixo</b></td></tr>
+<tr><td data-l="Característica">Evolução</td><td data-l="Inflamatório">Aguda, regride</td><td data-l="Maligno">Progressiva, persistente</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="blk">
+<span class="tag t2">Cai na Q1</span>
+<h3>Sondagem periodontal</h3>
+<ul>
+<li>Sonda <b>milimetrada</b> (Williams, OMS, Carolina do Norte), força de <span class="k">20 a 25 g</span>. Força maior rompe o epitélio juncional e superestima a bolsa — e a sonda <span class="x">não mede crista óssea</span>.</li>
+<li><b>6 sítios por dente:</b> profundidade, recessão, <b>nível de inserção clínica (NIC)</b> e sangramento.</li>
+<li><b>Gengivite</b> = inflamação <span class="k">sem perda de inserção</span>. Diagnóstico pelo <b>sangramento à sondagem</b>. <span class="v">Reversível.</span></li>
+<li><b>Periodontite</b> = perda de inserção interproximal em ≥2 dentes não adjacentes + perda óssea. Irreversível.</li>
+<li><span class="x">Mobilidade e perda de inserção não diagnosticam gengivite</span> — pegadinha da Q1.</li>
+</ul>
+</div>
+</section>
+
+<!-- ===== 4 · CARIE ===== -->
+<section id="s4">
+<h2>Cárie</h2>
+<p class="sub">Questões 1 e 5, e base da Q4. <b>Foque nos dois primeiros blocos.</b></p>
+
+<div class="blk">
+<span class="tag t1">O que cai na Q1</span>
+<h3>Técnica de exame</h3>
+<ul>
+<li><span class="k">Profilaxia prévia</span> + <span class="k">iluminação adequada</span> + <span class="k">secagem com jato de ar por ~5 s</span></li>
+<li>Avaliar <b>brilho</b> e <b>rugosidade</b> da superfície</li>
+<li><span class="x">Nunca</span> sonda de ponta afiada sob pressão em sulcos e fissuras — rompe a camada superficial remineralizável e cria <b>lesão iatrogênica</b>. Use sonda <b>romba / esférica (OMS)</b> com pressão leve.</li>
+</ul>
+</div>
+
+<div class="blk">
+<span class="tag t1">O que cai na Q1</span>
+<h3>Lesão ativa × inativa</h3>
+<table class="tb">
+<thead><tr><th>Critério</th><th>Ativa</th><th>Inativa</th></tr></thead>
+<tbody>
+<tr><td data-l="Critério">Brilho</td><td data-l="Ativa"><b>Fosca</b></td><td data-l="Inativa"><b>Brilhante</b></td></tr>
+<tr><td data-l="Critério">Textura</td><td data-l="Ativa"><b>Áspera</b></td><td data-l="Inativa"><b>Lisa</b></td></tr>
+<tr><td data-l="Critério">Cor</td><td data-l="Ativa">Branca opaca</td><td data-l="Inativa">Brilhante, marrom ou escurecida</td></tr>
+<tr><td data-l="Critério">Localização</td><td data-l="Ativa">Área de estagnação de placa</td><td data-l="Inativa">Fora de área de estagnação</td></tr>
+<tr><td data-l="Critério">Biofilme</td><td data-l="Ativa">Presente</td><td data-l="Inativa">Ausente</td></tr>
+<tr><td data-l="Critério">Sangramento à sondagem</td><td data-l="Ativa"><b>Presente</b></td><td data-l="Inativa"><b>Ausente</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="blk">
+<span class="tag t1">A Q5 inteira</span>
+<h3>Microbiologia bucal</h3>
+<table class="tb">
+<thead><tr><th>Agente</th><th>Papel</th></tr></thead>
+<tbody>
+<tr><td data-l="Agente"><b>Película adquirida</b></td><td data-l="Papel">Camada <b>acelular</b> de glicoproteínas salivares sobre o dente limpo; base para a adesão das primeiras bactérias. <b>Não é bactéria.</b></td></tr>
+<tr><td data-l="Agente"><b>S. mutans</b></td><td data-l="Papel"><b>Início</b> da cárie: converte sacarose em ácidos. Acidogênico e acidúrico.</td></tr>
+<tr><td data-l="Agente"><b>Lactobacillus</b></td><td data-l="Papel"><b>Progressão</b> de lesões avançadas em dentina.</td></tr>
+<tr><td data-l="Agente"><b>S. salivarius</b></td><td data-l="Papel">Comensal do <b>dorso da língua</b> e da saliva; indicador de saúde.</td></tr>
+<tr><td data-l="Agente"><b>P. gingivalis</b></td><td data-l="Papel">Anaeróbia <b>subgengival</b>; periodontite e destruição óssea (complexo vermelho).</td></tr>
+<tr><td data-l="Agente"><b>Candida albicans</b></td><td data-l="Papel">Fungo oportunista: candidíase e <b>estomatite protética</b>.</td></tr>
+</tbody>
+</table>
+<p><b>Gabarito da associação:</b> <span class="k">2 – 3 – 1 – 5 – 4</span></p>
+</div>
+
+<div class="blk">
+<span class="tag t3">Enriquece a Q4</span>
+<h3>Prevenção</h3>
+<ul>
+<li><b>Higiene meticulosa</b> — escova + fio diariamente. Melhor método preventivo: sem biofilme a cárie não progride.</li>
+<li><b>Flúor tópico</b> — inibe a desmineralização e promove remineralização formando <b>fluorapatita</b>, mais resistente ao ácido. Água, dentifrício, enxaguatório, gel e verniz.</li>
+<li><b>Selantes</b> — fóssulas e fissuras têm morfologia <b>não higienizável</b>, por isso são os locais mais suscetíveis. O selante é barreira mecânica.</li>
+<li><b>Xilitol</b> — adoçante <b>não cariogênico e anticariogênico</b>, substitui a sacarose.</li>
+</ul>
+</div>
+
+<div class="blk">
+<span class="tag t4">Só se sobrar tempo</span>
+<h3>Etiologia e fisiopatologia</h3>
+<p><b>Hipótese aceita hoje: <span class="k">placa ecológica</span></b> — o açúcar frequente acidifica o meio, seleciona espécies acidogênicas e acidúricas e elimina as benignas (disbiose). As outras duas: placa específica (só S. mutans) e inespecífica (atividade global do biofilme).</p>
+<hr>
+<p><b>Des/remineralização:</b> carboidrato → <b>ácido láctico</b> → queda do pH → <span class="k">desmineralização subsuperficial</span> (a camada superficial fica aparentemente íntegra) → <b>mancha branca</b>. A saliva tampona entre as exposições; o flúor favorece a remineralização. Se o desafio é frequente: microcavidades → cavidade (ICDAS 5–6).</p>
+<hr>
+<p><b>Quando restaurar?</b> Critério central: a lesão é <b>higienizável</b>? Está <b>ativa</b>? Lesão cavitada não higienizável exige intervenção; mancha branca, lesão proximal em esmalte e lesão radicular alcançável pela escova são tratadas sem obturar.</p>
+<hr>
+<p><b>Complicações:</b> pulpite → necrose → periodontite apical → abscesso → granuloma → cisto → celulite → <b>angina de Ludwig</b> → osteomielite.</p>
+<p><b>Diferencial:</b> hipoplasia, hipomineralização, fluorose, amelogênese/dentinogênese imperfeitas, erosão, abrasão, atrição.</p>
+</div>
+</section>
+
+<!-- ===== 5 · EDENTULISMO ===== -->
 <section id="s5">
-<h2>Edentulismo e Saúde Coletiva</h2>
-<p class="lead">Base das questões 3, 8 e do item "c" da Q4.</p>
+<h2>Edentulismo</h2>
+<p class="sub">Questões 3 e 8 + o item "c" da Q4.</p>
 
+<div class="blk">
+<span class="tag t1">Os 4 mitos que viram alternativa errada</span>
+<h3>Decore só isto e você acerta</h3>
+<ul>
+<li><span class="x">✗</span> "É consequência inevitável do envelhecimento" → <b>não é fisiológico</b>, é acúmulo de doença e falta de acesso</li>
+<li><span class="x">✗</span> "Só a doença periodontal causa edentulismo" → a <b>cárie</b> tem papel central</li>
+<li><span class="x">✗</span> "Prótese total melhora a mastigação e trava a reabsorção óssea" → a eficiência cai para <b>20–30%</b> e a <b>reabsorção é contínua e progressiva</b></li>
+<li><span class="x">✗</span> "Ampliar acesso preventivo não muda nada / é hereditário" → é <b>determinado socialmente</b></li>
+</ul>
+</div>
+
+<div class="blk">
+<span class="tag t2">Cai na Q8</span>
 <h3>Por que o Brasil tem tanto edentulismo</h3>
-<div class="card">
 <ul>
-<li>Legado histórico de um modelo odontológico <span class="key">excludente, curativo e mutilador</span>: por décadas, a resposta pública à dor foi a <strong>exodontia</strong>, não o tratamento conservador.</li>
-<li>Acesso historicamente restrito: odontologia predominantemente privada, serviços públicos concentrados na urgência e na odontologia escolar.</li>
-<li>Resultado cultural: <span class="key">naturalização da perda dentária</span> — "dente dá trabalho", "dentadura resolve". A própria população passa a demandar a extração.</li>
-<li>Determinantes sociais: renda, escolaridade, raça/cor, local de moradia e acesso a serviços explicam grande parte da desigualdade na perda dentária.</li>
-<li>Causas biológicas principais: <strong>cárie e doença periodontal</strong> — ambas, não apenas uma.</li>
-</ul>
-</div>
-<div class="card r">
-<b>Mitos que aparecem como alternativas erradas:</b>
-<ul>
-<li>"Edentulismo é consequência inevitável do envelhecimento" → <b>falso</b>: não é fisiológico, é acúmulo de doença e falta de acesso.</li>
-<li>"Só a doença periodontal causa edentulismo" → <b>falso</b>: a cárie tem papel central.</li>
-<li>"Prótese total melhora a eficiência mastigatória e interrompe a reabsorção óssea" → <b>falso</b>: a eficiência mastigatória cai para cerca de 20–30% da dentição natural e a <strong>reabsorção do rebordo é contínua e progressiva</strong> justamente após a perda dos dentes.</li>
-<li>"Ampliar acesso preventivo não interfere / é hereditário" → <b>falso</b>.</li>
+<li>Legado de um modelo odontológico <span class="k">excludente, curativo e mutilador</span> — por décadas a resposta pública à dor foi a <b>exodontia</b></li>
+<li>Acesso historicamente restrito; serviço público concentrado em urgência</li>
+<li><span class="k">Naturalização cultural</span> da perda dentária: "dente dá trabalho", "dentadura resolve"</li>
+<li>Determinantes sociais: renda, escolaridade, raça/cor, moradia, acesso</li>
+<li>Causas biológicas: <b>cárie e doença periodontal</b> — as duas</li>
 </ul>
 </div>
 
-<h3>Ética: o paciente que pede para extrair tudo</h3>
-<div class="card g">
-A conduta correta é <strong>acolher a queixa</strong> (a demanda é legítima e tem raiz histórica), <strong>informar</strong> sobre os prejuízos funcionais, estéticos, nutricionais e psicossociais do edentulismo e sobre a reabsorção óssea, e <strong>propor um plano terapêutico conservador</strong>, com preservação dos dentes restauráveis.
-<br><br>
-A <strong>autonomia não é absoluta</strong>: ela se exerce sobre opções tecnicamente indicadas e depende de <strong>consentimento informado</strong>. Extrair dentes hígidos ou restauráveis fere a <strong>não maleficência</strong> e a <strong>beneficência</strong>, configurando <strong>mutilação</strong> e podendo responsabilizar o profissional (Código de Ética Odontológica).
+<div class="blk">
+<span class="tag t2">Cai na Q3</span>
+<h3>Ética: o paciente que quer extrair tudo</h3>
+<p>Conduta correta em três tempos: <b>acolher</b> a queixa (ela tem raiz histórica legítima) → <b>informar</b> sobre os prejuízos funcionais, estéticos, nutricionais e psicossociais e sobre a reabsorção óssea → <b>propor plano conservador</b>.</p>
+<p><span class="k">A autonomia não é absoluta:</span> ela se exerce sobre opções tecnicamente indicadas, mediante consentimento informado. Extrair dentes restauráveis fere a <b>não maleficência</b> e a <b>beneficência</b>, configura <b>mutilação</b> e pode responsabilizar o profissional.</p>
 </div>
 
-<h3>Prevenção coletiva (item "c" da Q4)</h3>
-<div class="card">
-<ul>
-<li><strong>Fluoretação das águas de abastecimento público</strong> — medida coletiva de maior alcance, equânime e custo-efetiva.</li>
-<li><strong>Adição de flúor aos dentifrícios</strong> comercializados.</li>
-<li><strong>Escovação supervisionada</strong> e aplicação tópica de flúor em escolas e creches.</li>
-<li><strong>Educação em saúde</strong> no território: oficinas, grupos, ações na UBS, escolas, equipes de Saúde da Família.</li>
-<li><strong>Políticas de redução do consumo de açúcar</strong>: rotulagem frontal, tributação de bebidas açucaradas, regulação da publicidade infantil, alimentação escolar saudável.</li>
-<li><strong>Brasil Sorridente / Política Nacional de Saúde Bucal</strong>: equipes de saúde bucal na ESF, CEOs, Laboratórios Regionais de Prótese Dentária.</li>
-</ul>
-</div>
-
-<h3>Modelo de resposta — Q4</h3>
-<details open><summary>a) Dois fatores comuns a cárie e doença periodontal</summary>
-<p>Escolha dois, com justificativa de uma linha: <b>(1) biofilme dental / higiene bucal deficiente</b> — fator primário comum às duas doenças; <b>(2) consumo excessivo de açúcares livres</b>; <b>(3) tabagismo</b>; <b>(4) condições socioeconômicas e baixo acesso a serviços</b>; <b>(5) diabetes mellitus descompensado</b>; <b>(6) xerostomia / hipossalivação</b>.</p>
+<div class="blk">
+<span class="tag t1">Modelo de resposta · Q4</span>
+<h3>Fatores comuns e prevenção</h3>
+<details open><summary>a) Dois fatores comuns a cárie e periodontite</summary>
+<p>Escolha dois: <b>biofilme / higiene deficiente</b> · <b>consumo excessivo de açúcares livres</b> · <b>tabagismo</b> · <b>condições socioeconômicas e acesso a serviços</b> · <b>diabetes descompensado</b> · <b>xerostomia</b>.</p>
 </details>
-<details><summary>b) Duas condutas individuais no consultório para alto risco de cárie</summary>
+<details><summary>b) Duas condutas individuais — alto risco de cárie</summary>
 <ul>
-<li><b>Aplicação tópica profissional de flúor</b> (verniz de flúor 5% / NaF 2%) em intervalos curtos (3 em 3 meses) + prescrição de dentifrício fluoretado de concentração adequada.</li>
-<li><b>Orientação individualizada de higiene bucal e aconselhamento dietético</b>, com foco na <strong>redução da frequência</strong> de ingestão de açúcar, não só da quantidade.</li>
-<li>Outras aceitáveis: selamento de fóssulas e fissuras; controle/remineralização de lesões iniciais sem restaurar; remoção de nichos retentivos e adequação do meio bucal; reavaliação de risco em intervalos curtos.</li>
+<li><b>Aplicação tópica profissional de flúor</b> (verniz 5% / NaF 2%) em intervalos curtos — a cada 3 meses — + dentifrício fluoretado de concentração adequada</li>
+<li><b>Orientação de higiene e aconselhamento dietético</b>, com foco na <span class="k">redução da frequência</span> de açúcar, não só da quantidade</li>
+<li>Também valem: selantes; remineralização de lesões iniciais sem restaurar; adequação do meio bucal; reavaliação de risco em intervalos curtos</li>
 </ul>
 </details>
 <details><summary>c) Duas medidas coletivas</summary>
-<p>Fluoretação da água de abastecimento; dentifrícios fluoretados; escovação supervisionada em escolas; educação em saúde no território; políticas de redução do consumo de açúcar.</p>
+<ul>
+<li><b>Fluoretação das águas</b> de abastecimento — maior alcance, equânime, custo-efetiva</li>
+<li><b>Dentifrícios fluoretados</b></li>
+<li>Escovação supervisionada em escolas · educação em saúde no território · políticas de redução do açúcar (rotulagem, tributação, publicidade infantil) · <b>Brasil Sorridente</b></li>
+</ul>
 </details>
+</div>
 </section>
 
-<!-- ============ FLASHCARDS ============ -->
+<!-- ===== 6 · FLASHCARDS ===== -->
 <section id="s6">
 <h2>Flashcards</h2>
-<p class="lead">Clique no cartão para virar. Use os botões para filtrar por tema.</p>
-<div class="fcbar">
-  <button onclick="fcFilter('all',this)" class="fcb on">Todos</button>
-  <button onclick="fcFilter('carie',this)" class="fcb">Cárie</button>
-  <button onclick="fcFilter('semio',this)" class="fcb">Semiotécnica</button>
-  <button onclick="fcFilter('trauma',this)" class="fcb">Trauma</button>
-  <button onclick="fcFilter('cancer',this)" class="fcb">Câncer</button>
-  <button onclick="fcFilter('coletiva',this)" class="fcb">Coletiva</button>
-  <button onclick="shuffleFc()">🔀 Embaralhar</button>
+<p class="sub">Toque no cartão para ver a resposta. Os temas estão em ordem de prioridade.</p>
+<div class="filters" id="filters"></div>
+<div class="prog"><i id="pbar"></i></div>
+<div class="deck">
+  <div class="fc" id="fc" onclick="flip()">
+    <div class="meta"><span id="fcTag">—</span><span id="fcPos">—</span></div>
+    <div class="q" id="fcQ"></div>
+    <div class="a" id="fcA" style="display:none"></div>
+    <div class="hint" id="fcH">toque para revelar</div>
+  </div>
+  <div class="navfc">
+    <button onclick="prevC(event)">← Anterior</button>
+    <button class="pri" onclick="nextC(event)">Próximo →</button>
+  </div>
 </div>
-<div id="fcwrap"></div>
 </section>
 
-<!-- ============ SIMULADO ============ -->
+<!-- ===== 7 · SIMULADO ===== -->
 <section id="s7">
-<h2>Simulado — as 8 objetivas</h2>
-<p class="lead">São as questões reais da revisão. Responda sem consultar; o gabarito comentado aparece ao clicar.</p>
+<h2>Simulado</h2>
+<p class="sub">As 8 objetivas reais da revisão, com gabarito comentado.</p>
 <div id="quiz"></div>
 </section>
 
-<!-- ============ COLA ============ -->
+<!-- ===== 8 · COLA ===== -->
 <section id="s8">
-<h2>Cola final — 10 minutos</h2>
-<div class="card y">
+<h2>Cola final</h2>
+<p class="sub">Últimos 10 minutos. Leia só isto.</p>
+
+<div class="blk">
+<span class="tag t1">Discursivas</span>
 <ol>
-<li>Diagnóstico de cárie: <b>profilaxia + luz + secar 5 s</b>; ativa = <b>fosca, áspera, com placa, sangra</b>.</li>
-<li>Sonda afiada sob pressão em fissura = <b>iatrogenia</b>. Usar ponta romba.</li>
-<li>Hipótese aceita hoje: <b>placa ecológica</b> (disbiose por açúcar frequente).</li>
-<li>Desmineralização é <b>subsuperficial</b>; ácido principal = <b>láctico</b>.</li>
-<li>Sondagem periodontal: <b>20–25 g</b>. Gengivite = inflamação <b>sem</b> perda de inserção.</li>
-<li>Parótida = <b>pré-auricular + ramo mandibular</b> + ducto de <b>Stenon</b>. Sublingual e submandibular = <b>bimanual</b>.</li>
-<li>Estalido na ATM é <b>patológico</b>; pterigoideo medial é <b>intrabucal</b>.</li>
-<li>Linfonodo <b>duro, indolor, fixo</b> = malignidade. <b>Mole, doloroso, móvel</b> = infecção.</li>
-<li>Palpar linfonodo com cabeça <b>fletida</b>, nunca em hiperextensão.</li>
-<li>Concussão: dói à percussão, <b>sem</b> mobilidade e <b>sem</b> sangramento. Subluxação: <b>mobilidade + sangramento sulcular</b>.</li>
-<li>Dente mais traumatizado: <b>incisivo central superior</b>; predisponentes: <b>overjet aumentado + incompetência labial</b>.</li>
-<li>Decíduo avulsionado <b>não se reimplanta</b>. Meio de conservação: leite, soro, Hank — <b>nunca água</b>.</li>
-<li>Câncer: úlcera &gt; <b>15 dias</b> que não cicatriza = biópsia. Padrão-ouro = <b>histopatológico</b>.</li>
-<li>Tabaco + álcool = efeito <b>sinérgico</b>; álcool → <b>acetaldeído</b> e aumento da permeabilidade da mucosa.</li>
+<li><b>Concussão</b>: dói à percussão, <b>sem</b> mobilidade, <b>sem</b> sangramento.</li>
+<li><b>Subluxação</b>: mobilidade aumentada <b>+ sangramento sulcular</b>, sem deslocamento. ← é o caso da Q10.</li>
+<li><b>Extrusão</b> sai parcialmente · <b>Avulsão</b> sai por completo · <b>Intrusão</b> entra no osso · <b>Lateral</b> trava com som metálico.</li>
+<li>Decíduo avulsionado <b>não se reimplanta</b>. Conservar em leite, soro ou Hank — <b>nunca água</b>.</li>
+<li>Úlcera &gt; <b>15 dias</b> que não cicatriza = <b>biópsia</b>. Padrão-ouro: histopatológico.</li>
+<li>Tabaco + álcool = <b>sinérgico</b>. Álcool → <b>acetaldeído</b> + aumento da permeabilidade da mucosa.</li>
 <li>Pós-radioterapia: <b>evitar exodontia</b> (osteorradionecrose) e <b>flúor diário</b> (cárie de radiação).</li>
-<li>Edentulismo <b>não</b> é envelhecimento normal; prótese total <b>não</b> interrompe reabsorção óssea.</li>
-<li>Paciente que quer extrair tudo: <b>acolher + informar + plano conservador</b>. Autonomia não autoriza mutilação.</li>
-<li>Prevenção coletiva campeã: <b>fluoretação da água</b>.</li>
-<li>Q5 gabarito: <b>2 – 3 – 1 – 5 – 4</b>.</li>
-<li>Selante existe porque fóssula/fissura é <b>não higienizável</b>; xilitol é <b>não cariogênico e anticariogênico</b>.</li>
+<li>Exodontia antes da RT: <b>14–21 dias</b> de antecedência. Mucosite: <b>laser de baixa potência</b>.</li>
+<li>Q4: 2 fatores comuns + 2 condutas no consultório + 2 medidas coletivas. Coletiva campeã: <b>fluoretação da água</b>.</li>
 </ol>
 </div>
+
+<div class="blk">
+<span class="tag t2">Objetivas</span>
+<ol start="10">
+<li>Exame de cárie: <b>profilaxia + luz + secar 5 s</b>. Ativa = <b>fosca, áspera, com placa, sangra</b>.</li>
+<li>Sonda afiada sob pressão em fissura = <b>iatrogenia</b>.</li>
+<li>Sondagem periodontal: <b>20–25 g</b>. Gengivite = inflamação <b>sem</b> perda de inserção.</li>
+<li>Parótida: <b>pré-auricular + ramo mandibular</b> + ducto de <b>Stenon</b>. Sublingual e submandibular: <b>bimanual</b>.</li>
+<li>Estalido na ATM é <b>patológico</b>. Pterigoideo medial é <b>intrabucal</b>; temporal é <b>extrabucal</b>.</li>
+<li>Linfonodo <b>duro, indolor, fixo</b> = malignidade. <b>Mole, doloroso, móvel</b> = infecção. Palpar com cabeça <b>fletida</b>.</li>
+<li>Dente mais traumatizado: <b>incisivo central superior</b>. Predisponentes: <b>overjet + incompetência labial</b>.</li>
+<li>Edentulismo <b>não</b> é envelhecimento normal; prótese total <b>não</b> trava a reabsorção.</li>
+<li>Paciente que quer extrair tudo: <b>acolher + informar + plano conservador</b>.</li>
+<li>Q5: <b>2 – 3 – 1 – 5 – 4</b>.</li>
+<li>Hipótese aceita: <b>placa ecológica</b>. Desmineralização é <b>subsuperficial</b>. Ácido: <b>láctico</b>.</li>
+</ol>
+</div>
+
+<div class="blk">
 <h3>Checklist antes de sair</h3>
 <div id="chk"></div>
+</div>
 </section>
 
 </main>
 
-<div class="score" id="score">Simulado: 0 / 8 respondidas</div>
+<div class="bar" id="bar">Simulado · 0 de 8 respondidas</div>
 
 <script>
-/* ---------- NAV ---------- */
-const TABS=[["Plano","s0"],["Cárie","s1"],["Semiotécnica","s2"],["Trauma","s3"],["Câncer de boca","s4"],["Edentulismo","s5"],["Flashcards","s6"],["Simulado","s7"],["Cola final","s8"]];
-const nav=document.getElementById('nav');
-TABS.forEach(([t,id],i)=>{const b=document.createElement('button');b.textContent=t;if(i===0)b.className='on';
-b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});};
-nav.appendChild(b);});
+/* ---------- ABAS ---------- */
+const TABS=[["Prioridades","s0"],["Trauma","s1"],["Câncer","s2"],["Semiotécnica","s3"],["Cárie","s4"],["Edentulismo","s5"],["Flashcards","s6"],["Simulado","s7"],["Cola","s8"]];
+const tb=document.getElementById('tabs');
+TABS.forEach(([t,id],i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='on';
+b.onclick=()=>{tb.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');
+window.scrollTo({top:0,behavior:'instant'});};tb.appendChild(b);});
 
 /* ---------- TIMER ---------- */
-let t=25*60,run=false,iv=null;
-function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+":"+String(s%60).padStart(2,'0')}
-function draw(){document.getElementById('clk').textContent=fmt(t)}
-function tog(){run=!run;document.getElementById('tb').textContent=run?'⏸ pausar':'▶ Pomodoro 25';
-if(run){iv=setInterval(()=>{if(t>0){t--;draw()}else{clearInterval(iv);run=false;document.getElementById('tb').textContent='▶ Pomodoro 25';alert('Bloco encerrado. Levanta, bebe água, 5 min.')}},1000)}else clearInterval(iv)}
-function rst(){clearInterval(iv);run=false;t=25*60;draw();document.getElementById('tb').textContent='▶ Pomodoro 25'}
+let t=1500,run=false,iv=null;
+const f=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const draw=()=>document.getElementById('clk').textContent=f(t);
+function tog(){run=!run;document.getElementById('tb').textContent=run?'❚❚':'▶';
+if(run){iv=setInterval(()=>{if(t>0){t--;draw()}else{clearInterval(iv);run=false;document.getElementById('tb').textContent='▶';t=1500;draw();alert('Bloco de 25 min encerrado. 5 min de pausa.')}},1000)}else clearInterval(iv)}
 draw();
 
 /* ---------- FLASHCARDS ---------- */
 const CARDS=[
-["carie","Qual hipótese explica a etiologia da cárie hoje?","Hipótese da <b>placa ecológica</b>: o consumo frequente de açúcar acidifica o meio e seleciona espécies acidogênicas e acidúricas, transformando um biofilme comensal em cariogênico (disbiose)."],
-["carie","Como se faz o exame clínico correto de uma lesão incipiente em esmalte?","<b>Profilaxia prévia</b>, <b>iluminação adequada</b> e <b>secagem com jato de ar por cerca de 5 segundos</b>, observando <b>brilho</b> e <b>rugosidade</b> da superfície. Sonda apenas romba e com pressão leve."],
-["carie","Diferencie lesão de cárie ativa e inativa.","<b>Ativa:</b> branca opaca, <b>fosca</b>, <b>áspera</b>, em área de estagnação de placa, com biofilme e sangramento gengival à sondagem.<br><b>Inativa:</b> brilhante, lisa, escurecida/marrom, sem biofilme e sem sangramento."],
-["carie","Por que a desmineralização inicial não é visível como cavidade?","Porque ela ocorre na <b>subsuperfície</b>: a camada superficial do esmalte permanece relativamente mineralizada, e a perda mineral interna aparece clinicamente como <b>mancha branca</b>."],
-["carie","Qual o principal ácido produzido pelo biofilme cariogênico?","Ácido <b>láctico</b> (entre os ácidos orgânicos resultantes da fermentação de carboidratos)."],
-["carie","O que é o ICDAS e para que serve?","Sistema Internacional de Detecção e Avaliação de Cáries. Classifica a lesão em códigos de 0 a 6 conforme a extensão, permitindo <b>detecção precisa, acompanhamento da progressão</b> e decisão terapêutica padronizada."],
-["carie","Quando uma lesão cavitada precisa ser restaurada?","Quando é <b>não higienizável</b> e/ou está <b>ativa</b>. Lesão cavitada higienizável pode ser controlada com remoção de biofilme e selamento; lesão em dentina visível na radiografia interproximal (ICDAS ≥3) exige intervenção."],
-["carie","Cite 4 estratégias de prevenção de cárie discutidas na aula.","<b>1)</b> Higiene bucal meticulosa (escova + fio) — melhor método preventivo; <b>2)</b> flúor tópico (água, dentifrício, gel, verniz) formando fluorapatita; <b>3)</b> selantes de fóssulas e fissuras, por serem locais não higienizáveis; <b>4)</b> xilitol substituindo a sacarose."],
-["carie","Qual a sequência de complicações da cárie não tratada?","Pulpite → necrose → periodontite apical → abscesso periapical → granuloma → cisto → celulite → <b>angina de Ludwig</b> → osteomielite. Pode comprometer vias aéreas."],
-["carie","Diagnóstico diferencial da lesão de cárie.","Defeitos de desenvolvimento: <b>hipoplasia, hipomineralização, fluorose, amelogênese e dentinogênese imperfeitas</b>; e desgastes <b>mecânicos e químicos</b> (erosão, abrasão, atrição)."],
-["carie","Associação da Q5 (gabarito da coluna).","Candida albicans (2) – Película adquirida (3) – S. mutans (1) – S. salivarius (5) – P. gingivalis (4) → <b>2 – 3 – 1 – 5 – 4</b>."],
-["carie","Qual bactéria é comensal e indicadora de saúde bucal?","<b>Streptococcus salivarius</b> — predominante no dorso da língua e na saliva."],
-["semio","Como se palpa a glândula parótida?","Região <b>pré-auricular</b> e sobre o <b>ramo mandibular</b>, complementada pela inspeção intrabucal do <b>ducto de Stenon (Stensen)</b>, em frente ao 2º molar superior, para verificar o fluxo salivar."],
-["semio","Como se examinam as glândulas sublingual e submandibular?","Por <b>palpação bimanual</b>: um dedo intrabucal no assoalho da boca e a outra mão extrabucal abaixo da mandíbula. Não é palpação exclusivamente extrabucal."],
-["semio","Ausculta da ATM: contraindicada ou útil?","<b>Útil e recomendada.</b> Estalidos e crepitações são achados <b>patológicos</b> com valor diagnóstico (deslocamento de disco, alteração degenerativa) — não são fisiológicos."],
-["semio","Onde se palpam o temporal e o pterigoideo medial?","<b>Temporal:</b> extrabucal, na fossa temporal (feixes anterior, médio e posterior). <b>Pterigoideo medial:</b> <b>intrabucal</b>, na face interna do ângulo mandibular — nunca sobre o arco zigomático."],
-["semio","Posição da cabeça para palpação de linfonodos cervicais.","Cabeça <b>levemente fletida e inclinada para o lado examinado</b>, relaxando o esternocleidomastóideo. <b>Hiperextensão é erro</b> — tensiona a musculatura e dificulta a palpação."],
-["semio","Características do linfonodo inflamatório vs. maligno.","<b>Inflamatório:</b> doloroso, amolecido, móvel, de evolução aguda.<br><b>Maligno:</b> indolor, endurecido/pétreo, aderido aos planos profundos, crescimento progressivo."],
-["semio","Qual a força correta de sondagem periodontal?","<b>20 a 25 g</b> (leve). Força maior rompe o epitélio juncional e superestima a profundidade — não serve para medir a crista óssea."],
-["semio","Como se diagnostica gengivite?","Inflamação gengival (eritema, edema) com <b>sangramento à sondagem</b> e <b>sem perda de inserção clínica</b>. Mobilidade e perda de inserção caracterizam periodontite, não gengivite. Gengivite é <b>reversível</b>."],
-["trauma","Defina concussão.","Trauma sem deslocamento do dente e <b>sem aumento de mobilidade</b>, com <b>sensibilidade à percussão</b> e <b>sem sangramento no sulco gengival</b>. Radiografia normal."],
-["trauma","Defina subluxação.","Dente na posição normal no arco, <b>com mobilidade aumentada</b> e <b>sangramento no sulco gengival</b>. Não há deslocamento."],
-["trauma","Luxação intrusiva x avulsão.","<b>Intrusiva:</b> dente deslocado <b>para dentro</b> do osso alveolar, imóvel, som metálico, coroa encurtada.<br><b>Avulsão:</b> saída <b>completa</b> do dente para fora do alvéolo."],
-["trauma","Luxação lateral: qual o sinal típico?","Deslocamento vestíbulo-lingual com fratura da tábua óssea, dente <b>travado/imóvel</b>, <b>som metálico (anquilótico)</b> à percussão e alteração da oclusão."],
-["trauma","Fatores anatômicos predisponentes ao trauma em incisivos superiores.","<b>Overjet aumentado (trespasse horizontal acentuado)</b> e <b>incompetência labial</b>."],
-["trauma","Quais dentes são mais traumatizados na infância?","<b>Incisivos centrais superiores</b> — não os inferiores."],
-["trauma","Meios de armazenamento de dente avulsionado.","<b>Leite frio, soro fisiológico, solução de Hank, saliva.</b> Nunca água. O ideal é o reimplante imediato no local. <b>Decíduo avulsionado não é reimplantado.</b>"],
-["trauma","Conduta na subluxação de incisivo decíduo.","Radiografia para descartar fratura e avaliar o germe do permanente; limpeza com clorexidina 0,12%; <b>sem reposicionamento</b>; contenção geralmente dispensável; dieta macia; acompanhamento em 1 semana, 6–8 semanas, 6 meses e 1 ano."],
-["cancer","Por que tabaco e álcool juntos são tão perigosos?","Efeito <b>sinérgico (multiplicativo)</b>: o álcool gera <b>acetaldeído</b> carcinógeno, desidrata e <b>aumenta a permeabilidade da mucosa</b>, facilitando a penetração dos carcinógenos do tabaco (nitrosaminas, benzopireno)."],
-["cancer","Sinais clínicos de suspeita de malignidade em lesão bucal.","Úlcera que <b>não cicatriza em mais de 15 dias</b>, bordas <b>elevadas e endurecidas</b>, base infiltrada, áreas <b>eritroleucoplásicas</b>, sangramento, parestesia e linfonodo cervical endurecido, indolor e aderido."],
-["cancer","Qual o exame padrão-ouro para o diagnóstico?","<b>Biópsia com exame histopatológico.</b> Citologia esfoliativa é apenas triagem e não substitui a biópsia."],
-["cancer","Por que não se deve adiar o encaminhamento?","Porque o CEC cresce rápido e dá <b>metástase linfática precoce</b>. O diagnóstico tardio derruba a sobrevida em 5 anos (de &gt;80% nos estágios iniciais para &lt;40% nos avançados) e exige cirurgias mutiladoras."],
-["cancer","Cuidados odontológicos ANTES da radioterapia.","Adequação do meio bucal e exodontias necessárias com <b>14–21 dias de antecedência</b>, remoção de focos infecciosos, raspagem, restaurações, adaptação de prótese, moldeiras de flúor e orientação de higiene."],
-["cancer","Principais complicações orais do tratamento oncológico.","<b>Mucosite</b> (laserterapia de baixa potência), <b>xerostomia</b>, <b>candidíase</b> e infecções oportunistas, <b>cárie de radiação</b> e <b>osteorradionecrose</b>, além de trismo e disgeusia."],
-["cancer","Por que evitar exodontia em área irradiada?","Pelo risco de <b>osteorradionecrose</b>: a radiação causa hipovascularização, hipocelularidade e hipóxia do osso, que perde capacidade de reparo. Se for inevitável: antibioticoprofilaxia e/ou oxigenoterapia hiperbárica."],
-["coletiva","Por que o edentulismo é tão prevalente no Brasil?","Legado de um modelo odontológico <b>excludente e mutilador</b>, acesso historicamente restrito aos serviços, desigualdades socioeconômicas e <b>naturalização cultural</b> da perda dentária. Causas biológicas: cárie <b>e</b> doença periodontal."],
-["coletiva","Prótese total melhora a mastigação e protege o osso?","<b>Não.</b> A eficiência mastigatória cai para cerca de 20–30% da dentição natural e a <b>reabsorção do rebordo alveolar é contínua e progressiva</b> após a perda dos dentes."],
-["coletiva","Paciente pede extração de todos os dentes restauráveis. Conduta?","<b>Acolher</b> a queixa, <b>informar</b> sobre os prejuízos do edentulismo e propor <b>plano conservador</b>. A autonomia não autoriza mutilação: extrair dentes restauráveis fere a não maleficência e a beneficência."],
-["coletiva","Duas medidas coletivas de prevenção da cárie.","<b>Fluoretação das águas de abastecimento</b> e <b>dentifrícios fluoretados</b>. Também: escovação supervisionada em escolas, educação em saúde no território e políticas de redução do consumo de açúcar."],
-["coletiva","Fatores de risco comuns a cárie e doença periodontal.","<b>Biofilme / higiene deficiente</b>, <b>consumo excessivo de açúcares livres</b>, <b>tabagismo</b>, <b>condições socioeconômicas e acesso a serviços</b>, <b>diabetes</b> e <b>xerostomia</b>."],
-["coletiva","Duas condutas individuais para paciente de alto risco de cárie.","<b>1)</b> Aplicação tópica profissional de flúor (verniz 5%) em intervalos curtos + dentifrício fluoretado; <b>2)</b> orientação de higiene e aconselhamento dietético com foco na <b>redução da frequência</b> de açúcar. Também: selantes e controle de lesões iniciais sem restaurar."]
+["Trauma","Defina concussão.","Trauma <b>sem deslocamento</b> e <b>sem aumento de mobilidade</b>, com <b>dor à percussão</b> e <b>sem sangramento no sulco</b>. Radiografia normal."],
+["Trauma","Defina subluxação.","Dente na posição normal, <b>com mobilidade aumentada</b> e <b>sangramento no sulco gengival</b>. Sem deslocamento. É o diagnóstico do caso da Q10."],
+["Trauma","Luxação intrusiva × avulsão.","<b>Intrusiva:</b> dente empurrado <b>para dentro</b> do osso, imóvel, som metálico, coroa encurtada.<br><b>Avulsão:</b> saída <b>completa</b> do alvéolo."],
+["Trauma","Qual o sinal típico da luxação lateral?","Deslocamento vestíbulo-lingual com fratura da tábua óssea, dente <b>travado</b>, <b>som metálico</b> à percussão e oclusão alterada."],
+["Trauma","Fatores anatômicos predisponentes ao trauma em incisivos superiores.","<b>Overjet aumentado</b> (trespasse horizontal acentuado) e <b>incompetência labial</b>."],
+["Trauma","Quais dentes são mais traumatizados na infância?","<b>Incisivos centrais superiores</b> — nunca os inferiores."],
+["Trauma","Meios de armazenamento do dente avulsionado.","<b>Leite frio, soro fisiológico, solução de Hank, saliva.</b> Nunca água. Ideal: reimplante imediato no local. <b>Decíduo não se reimplanta.</b>"],
+["Trauma","Conduta na subluxação de incisivo decíduo.","Radiografia para descartar fratura e avaliar o germe do permanente; clorexidina 0,12%; <b>sem reposicionamento</b>; contenção dispensável; dieta macia; retornos em 1 semana, 6–8 semanas, 6 meses e 1 ano."],
+["Trauma","Três orientações aos pais após o trauma.","<b>1)</b> Dieta macia e fria por 7–10 dias. <b>2)</b> Higiene com escova macia + clorexidina tópica 2×/dia por 1 semana. <b>3)</b> Retornar imediatamente se houver escurecimento, inchaço, fístula ou dor espontânea."],
+
+["Câncer","Por que tabaco e álcool juntos são tão perigosos?","Efeito <b>sinérgico (multiplicativo)</b>: o álcool gera <b>acetaldeído</b> carcinógeno, desidrata e <b>aumenta a permeabilidade da mucosa</b>, facilitando a entrada dos carcinógenos do tabaco (nitrosaminas, benzopireno)."],
+["Câncer","Sinais de suspeita de malignidade em lesão bucal.","Úlcera que <b>não cicatriza em mais de 15 dias</b>, bordas <b>elevadas e endurecidas</b>, base infiltrada, áreas <b>eritroleucoplásicas</b>, sangramento, parestesia e linfonodo duro, indolor e aderido."],
+["Câncer","Qual o exame padrão-ouro?","<b>Biópsia com exame histopatológico.</b> Citologia esfoliativa é só triagem e não substitui a biópsia."],
+["Câncer","Por que não adiar o encaminhamento?","O carcinoma espinocelular cresce rápido e dá <b>metástase linfática precoce</b>. O diagnóstico tardio derruba a sobrevida em 5 anos de <b>&gt;80%</b> (estágios I–II) para <b>&lt;40%</b> (III–IV) e exige cirurgias mutiladoras."],
+["Câncer","Cuidados ANTES da radioterapia.","Adequação do meio bucal e exodontias com <b>14–21 dias de antecedência</b>, remoção de focos infecciosos, raspagem, restaurações, adaptação de prótese, moldeiras de flúor e orientação de higiene."],
+["Câncer","Como se maneja a mucosite?","<b>Laserterapia de baixa potência</b> é o principal recurso preventivo e terapêutico. Também: crioterapia, bochechos sem álcool, analgesia e escova extramacia."],
+["Câncer","Por que evitar exodontia em área irradiada?","Risco de <b>osteorradionecrose</b>: a radiação causa hipovascularização, hipocelularidade e hipóxia, e o osso perde capacidade de reparo. Se inevitável: antibioticoprofilaxia e/ou oxigenoterapia hiperbárica."],
+["Câncer","O que é cárie de radiação e como se previne?","Cárie de progressão rápida, cervical e incisal, decorrente da xerostomia pós-RT. Prevenção: <b>flúor de alta concentração diário por toda a vida</b> + controle da xerostomia."],
+["Câncer","Lesões potencialmente malignas.","<b>Leucoplasia</b>, <b>eritroplasia</b> (maior risco de transformação), queilite actínica, líquen plano e fibrose submucosa."],
+
+["Semiotécnica","Como se palpa a parótida?","Região <b>pré-auricular</b> e sobre o <b>ramo mandibular</b>, com inspeção intrabucal do <b>ducto de Stenon</b>, em frente ao 2º molar superior, para verificar o fluxo salivar."],
+["Semiotécnica","Como se examinam sublingual e submandibular?","Por <b>palpação bimanual</b>: um dedo intrabucal no assoalho da boca e a outra mão extrabucal. <b>Não</b> é palpação exclusivamente extrabucal."],
+["Semiotécnica","Ausculta da ATM: contraindicada ou útil?","<b>Útil e recomendada.</b> Estalidos e crepitações são achados <b>patológicos</b> com valor diagnóstico — não são fisiológicos."],
+["Semiotécnica","Onde se palpam o temporal e o pterigoideo medial?","<b>Temporal:</b> extrabucal, na fossa temporal. <b>Pterigoideo medial:</b> intrabucal, na face interna do ângulo mandibular. Nunca sobre o arco zigomático."],
+["Semiotécnica","Posição da cabeça na palpação de linfonodos.","<b>Levemente fletida e inclinada para o lado examinado</b>, relaxando o esternocleidomastóideo. <b>Hiperextensão é erro.</b>"],
+["Semiotécnica","Linfonodo inflamatório × maligno.","<b>Inflamatório:</b> doloroso, amolecido, móvel, agudo.<br><b>Maligno:</b> indolor, endurecido, aderido aos planos profundos, crescimento progressivo."],
+["Semiotécnica","Força correta de sondagem periodontal.","<b>20 a 25 g.</b> Força maior rompe o epitélio juncional e superestima a bolsa — e a sonda não mede a crista óssea."],
+["Semiotécnica","Como se diagnostica gengivite?","Eritema e edema com <b>sangramento à sondagem</b> e <b>sem perda de inserção clínica</b>. Mobilidade e perda de inserção = periodontite. Gengivite é <b>reversível</b>."],
+
+["Cárie","Técnica correta de exame de lesão incipiente.","<b>Profilaxia prévia</b>, <b>iluminação adequada</b> e <b>secagem com jato de ar por ~5 segundos</b>, observando <b>brilho</b> e <b>rugosidade</b>. Sonda apenas romba e com pressão leve."],
+["Cárie","Lesão ativa × inativa.","<b>Ativa:</b> fosca, áspera, branca opaca, em área de estagnação de placa, com biofilme e sangramento à sondagem.<br><b>Inativa:</b> brilhante, lisa, escurecida, sem biofilme e sem sangramento."],
+["Cárie","Gabarito da associação da Q5.","Candida (2) – Película adquirida (3) – S. mutans (1) – S. salivarius (5) – P. gingivalis (4) → <b>2 – 3 – 1 – 5 – 4</b>."],
+["Cárie","O que é a película adquirida do esmalte?","Camada <b>acelular</b> de glicoproteínas salivares que recobre o dente limpo e serve de base para a adesão das primeiras bactérias. <b>Não é bactéria.</b>"],
+["Cárie","Qual bactéria indica saúde bucal?","<b>Streptococcus salivarius</b> — comensal predominante no dorso da língua e na saliva."],
+["Cárie","Quatro estratégias de prevenção da cárie.","<b>1)</b> Higiene meticulosa (escova + fio). <b>2)</b> Flúor tópico formando fluorapatita. <b>3)</b> Selantes, porque fóssulas e fissuras são não higienizáveis. <b>4)</b> Xilitol substituindo a sacarose."],
+["Cárie","Hipótese etiológica aceita hoje.","<b>Placa ecológica:</b> o açúcar frequente acidifica o meio e seleciona espécies acidogênicas e acidúricas, transformando um biofilme comensal em cariogênico (disbiose)."],
+["Cárie","Por que a lesão inicial não é uma cavidade?","Porque a desmineralização é <b>subsuperficial</b>: a camada superficial permanece relativamente mineralizada e a perda interna aparece como <b>mancha branca</b>."],
+["Cárie","Quando restaurar uma lesão cavitada?","Quando é <b>não higienizável</b> e/ou está <b>ativa</b>. Lesão cavitada higienizável pode ser controlada com remoção de biofilme e selamento."],
+
+["Edentulismo","Por que o Brasil tem tanto edentulismo?","Legado de um modelo <b>excludente e mutilador</b>, acesso historicamente restrito, desigualdades socioeconômicas e <b>naturalização cultural</b> da perda. Causas biológicas: cárie <b>e</b> doença periodontal."],
+["Edentulismo","Prótese total melhora a mastigação e protege o osso?","<b>Não.</b> A eficiência mastigatória cai para cerca de <b>20–30%</b> da dentição natural e a <b>reabsorção do rebordo é contínua e progressiva</b>."],
+["Edentulismo","Paciente quer extrair todos os dentes restauráveis. Conduta?","<b>Acolher</b> a queixa, <b>informar</b> sobre os prejuízos e propor <b>plano conservador</b>. A autonomia não autoriza mutilação — fere a não maleficência e a beneficência."],
+["Edentulismo","Duas medidas coletivas de prevenção.","<b>Fluoretação das águas de abastecimento</b> e <b>dentifrícios fluoretados</b>. Também: escovação supervisionada em escolas, educação em saúde e políticas de redução do açúcar."],
+["Edentulismo","Fatores de risco comuns a cárie e periodontite.","<b>Biofilme / higiene deficiente</b>, <b>açúcares livres</b>, <b>tabagismo</b>, <b>condições socioeconômicas</b>, <b>diabetes</b> e <b>xerostomia</b>."],
+["Edentulismo","Duas condutas individuais para alto risco de cárie.","<b>1)</b> Verniz de flúor profissional a cada 3 meses + dentifrício fluoretado. <b>2)</b> Orientação de higiene e dieta, focando na <b>redução da frequência</b> de açúcar."]
 ];
-let fcFil='all';
-function renderFc(list){
-  const w=document.getElementById('fcwrap');w.innerHTML='';
-  list.forEach((c,i)=>{
-    const d=document.createElement('div');d.className='fc';
-    d.innerHTML=`<div class="fci"><div class="fcf"><small>${c[0]} · ${i+1}/${list.length}</small><p>${c[1]}</p></div><div class="fcb"><small>resposta</small><p>${c[2]}</p></div></div>`;
-    d.onclick=()=>d.classList.toggle('flip');w.appendChild(d);});
-}
-function fcFilter(f,btn){fcFil=f;document.querySelectorAll('.fcbar button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');
-renderFc(f==='all'?CARDS:CARDS.filter(c=>c[0]===f));}
-function shuffleFc(){const l=(fcFil==='all'?CARDS:CARDS.filter(c=>c[0]===fcFil)).slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}renderFc(l);}
-renderFc(CARDS);
+const THEMES=["Todos","Trauma","Câncer","Semiotécnica","Cárie","Edentulismo"];
+let fil="Todos",list=CARDS.slice(),idx=0,shown=false;
+const ff=document.getElementById('filters');
+THEMES.forEach((th,i)=>{const b=document.createElement('button');b.textContent=th;if(!i)b.className='on';
+b.onclick=()=>{ff.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+fil=th;list=th==='Todos'?CARDS.slice():CARDS.filter(c=>c[0]===th);idx=0;shown=false;render();};ff.appendChild(b);});
+function render(){const c=list[idx];if(!c)return;
+document.getElementById('fcTag').textContent=c[0];
+document.getElementById('fcPos').textContent=(idx+1)+' / '+list.length;
+document.getElementById('fcQ').innerHTML=c[1];
+const a=document.getElementById('fcA');a.innerHTML=c[2];a.style.display=shown?'block':'none';
+document.getElementById('fcH').style.display=shown?'none':'block';
+document.getElementById('pbar').style.width=((idx+1)/list.length*100)+'%';}
+function flip(){shown=!shown;render()}
+function nextC(e){e.stopPropagation();idx=(idx+1)%list.length;shown=false;render()}
+function prevC(e){e.stopPropagation();idx=(idx-1+list.length)%list.length;shown=false;render()}
+render();
 
 /* ---------- QUIZ ---------- */
 const QS=[
-{n:1,stem:"Sobre as técnicas de exame clínico aplicadas ao diagnóstico de cárie e doença periodontal, assinale a correta:",
-o:["O exame tátil com sonda exploradora de ponta afiada sob pressão firme é indispensável para detectar lesões cariosas incipientes em sulcos e fissuras.",
-"O diagnóstico clínico da atividade de lesão cariosa em esmalte depende da profilaxia prévia, iluminação adequada e secagem com jato de ar por cerca de 5 segundos, observando-se brilho e rugosidade superficial.",
-"A sondagem periodontal deve ser realizada com força elevada (acima de 50 g) para ultrapassar o epitélio juncional e medir a crista óssea alveolar.",
-"O diagnóstico da gengivite é confirmado exclusivamente pela presença de perda de inserção clínica e mobilidade dentária."],a:1,
-e:"<b>B.</b> A sonda afiada sob pressão rompe a camada superficial remineralizável e causa iatrogenia (A errada). A sondagem periodontal usa 20–25 g, e a sonda não mede crista óssea (C errada). Gengivite é inflamação <b>sem</b> perda de inserção — o que define é o sangramento à sondagem (D errada)."},
+{n:"Questão 1",stem:"Sobre as técnicas de exame clínico aplicadas ao diagnóstico de cárie e doença periodontal, assinale a correta:",
+o:["Exame tátil com sonda exploradora de ponta afiada sob pressão firme é indispensável para detectar lesões incipientes em sulcos e fissuras.",
+"O diagnóstico da atividade de lesão em esmalte depende de profilaxia prévia, iluminação adequada e secagem com jato de ar por cerca de 5 segundos, observando brilho e rugosidade.",
+"A sondagem periodontal deve ser feita com força acima de 50 g para ultrapassar o epitélio juncional e medir a crista óssea.",
+"A gengivite é confirmada exclusivamente pela perda de inserção clínica e mobilidade dentária."],a:1,
+e:"<b>B.</b> Sonda afiada sob pressão rompe a camada superficial remineralizável e causa iatrogenia (A). A sondagem usa 20–25 g e não mede crista óssea (C). Gengivite é inflamação <b>sem</b> perda de inserção — define-se pelo sangramento à sondagem (D)."},
 
-{n:2,stem:"Sobre a semiotécnica do exame extrabucal (glândulas, ATM e músculos), assinale a correta:",
-o:["A glândula sublingual é a única glândula salivar maior examinada exclusivamente por palpação extrabucal abaixo do mento.",
-"A palpação da parótida deve ser realizada na região pré-auricular e sobre o ramo mandibular, complementada pela inspeção intrabucal do ducto de Stenon para verificar o fluxo salivar.",
-"A auscultação com estetoscópio na região pré-auricular durante os movimentos mandibulares é contraindicada, pois estalidos são achados fisiológicos.",
-"A palpação do pterigoideo medial é externa sobre o arco zigomático, enquanto a do temporal é exclusivamente intrabucal."],a:1,
-e:"<b>B.</b> A sublingual é avaliada por palpação <b>bimanual</b> do assoalho (A errada). A ausculta é útil e os estalidos são achados <b>patológicos</b> (C errada). O pterigoideo medial é palpado <b>intrabucalmente</b> e o temporal <b>extrabucalmente</b> na fossa temporal (D errada)."},
+{n:"Questão 2",stem:"Sobre a semiotécnica do exame extrabucal (glândulas, ATM e músculos), assinale a correta:",
+o:["A sublingual é a única glândula maior examinada exclusivamente por palpação extrabucal abaixo do mento.",
+"A palpação da parótida é feita na região pré-auricular e sobre o ramo mandibular, com inspeção intrabucal do ducto de Stenon para verificar o fluxo salivar.",
+"A auscultação pré-auricular é contraindicada, pois estalidos são achados fisiológicos sem relevância.",
+"O pterigoideo medial é palpado externamente sobre o arco zigomático e o temporal exclusivamente por via intrabucal."],a:1,
+e:"<b>B.</b> A sublingual é avaliada por palpação <b>bimanual</b> (A). A ausculta é útil e estalidos são <b>patológicos</b> (C). Pterigoideo medial é <b>intrabucal</b>; temporal é <b>extrabucal</b> na fossa temporal (D)."},
 
-{n:3,stem:"Paciente de 52 anos pede a extração de todos os dentes remanescentes, inclusive os restauráveis, para fazer prótese total. Assinale a correta:",
-o:["A demanda reflete o legado histórico de um modelo odontológico excludente e mutilador, cabendo ao profissional acolher a queixa, explicar os prejuízos do edentulismo e propor plano terapêutico conservador.",
+{n:"Questão 3",stem:"Paciente de 52 anos pede extração de todos os dentes remanescentes, inclusive os restauráveis, para fazer prótese total. Assinale a correta:",
+o:["A demanda reflete o legado de um modelo odontológico excludente e mutilador; cabe acolher a queixa, explicar os prejuízos do edentulismo e propor plano terapêutico conservador.",
 "O cirurgião-dentista deve atender prontamente ao pedido para respeitar a autonomia, independentemente da viabilidade clínica dos dentes.",
-"A naturalização da perda dentária está associada à ampla cobertura histórica de tratamentos endodônticos e periodontais gratuitos desde 1950.",
-"A substituição de dentes restauráveis por próteses totais melhora a eficiência mastigatória e interrompe a reabsorção do osso alveolar."],a:0,
-e:"<b>A.</b> Autonomia não autoriza mutilação: extrair dentes restauráveis fere beneficência e não maleficência (B errada). O Brasil nunca teve essa cobertura — foi justamente o oposto (C errada). A prótese total <b>reduz</b> a eficiência mastigatória e a reabsorção do rebordo é progressiva (D errada)."},
+"A naturalização da perda dentária decorre da ampla cobertura histórica de tratamentos endodônticos e periodontais gratuitos desde 1950.",
+"Substituir dentes restauráveis por prótese total melhora a eficiência mastigatória e interrompe a reabsorção alveolar."],a:0,
+e:"<b>A.</b> Autonomia não autoriza mutilação (B). O Brasil nunca teve essa cobertura — foi o oposto (C). A prótese total <b>reduz</b> a eficiência mastigatória e a reabsorção do rebordo é progressiva (D)."},
 
-{n:5,stem:"Associe Coluna I (1 S. mutans, 2 C. albicans, 3 Película adquirida, 4 P. gingivalis, 5 S. salivarius) à Coluna II: ( ) fungo oportunista da candidíase e estomatite protética; ( ) camada acelular de glicoproteínas salivares; ( ) principal bactéria do início da cárie; ( ) comensal do dorso da língua; ( ) anaeróbia subgengival da periodontite.",
+{n:"Questão 5",stem:"Associe: 1 S. mutans · 2 C. albicans · 3 Película adquirida · 4 P. gingivalis · 5 S. salivarius — ( ) fungo oportunista da candidíase e estomatite protética; ( ) camada acelular de glicoproteínas salivares; ( ) principal bactéria do início da cárie; ( ) comensal do dorso da língua; ( ) anaeróbia subgengival da periodontite.",
 o:["2 – 3 – 1 – 5 – 4","4 – 3 – 1 – 5 – 2","2 – 5 – 1 – 3 – 4","2 – 3 – 4 – 5 – 1","1 – 3 – 2 – 5 – 4"],a:0,
-e:"<b>A — 2 – 3 – 1 – 5 – 4.</b> Candida = fungo oportunista; película adquirida = camada acelular de glicoproteínas salivares, base da adesão bacteriana; S. mutans = início da cárie (sacarose → ácido); S. salivarius = comensal do dorso da língua; P. gingivalis = anaeróbia subgengival ligada à periodontite."},
+e:"<b>A — 2 – 3 – 1 – 5 – 4.</b> Candida = fungo oportunista; película adquirida = camada acelular de glicoproteínas salivares; S. mutans = início da cárie; S. salivarius = comensal do dorso da língua; P. gingivalis = anaeróbia subgengival da periodontite."},
 
-{n:6,stem:"Menino de 9 anos, queda de bicicleta há 1 hora. Incisivo central superior direito sensível à percussão, em posição normal, sem sangramento sulcular e sem mobilidade; radiografia sem alterações. Assinale a correta:",
-o:["O quadro corresponde a concussão dentária, sendo o overjet aumentado e a incompetência labial fatores anatômicos predisponentes.",
-"O dente sofreu subluxação, caracterizada obrigatoriamente por deslocamento parcial para fora do alvéolo no sentido incisal.",
-"A avulsão ocorre com impacto leve, permanecendo o dente firme no alvéolo sem rompimento do ligamento periodontal.",
+{n:"Questão 6",stem:"Menino de 9 anos, queda de bicicleta há 1 hora. Incisivo central superior direito sensível à percussão, em posição normal, sem sangramento sulcular e sem mobilidade; radiografia sem alterações.",
+o:["O quadro corresponde a concussão dentária, sendo o overjet aumentado e a incompetência labial fatores predisponentes.",
+"O dente sofreu subluxação, caracterizada obrigatoriamente por deslocamento parcial para fora do alvéolo.",
+"A avulsão ocorre com impacto leve, permanecendo o dente firme no alvéolo sem rompimento do ligamento.",
 "Os incisivos inferiores são os mais acometidos na infância, independentemente da relação oclusal.",
 "A luxação intrusiva caracteriza-se pela saída completa do dente, exigindo armazenamento em leite frio."],a:0,
-e:"<b>A.</b> Dor à percussão sem mobilidade, sem deslocamento e sem sangramento = concussão. Subluxação tem mobilidade aumentada e sangramento sulcular, sem deslocamento (B errada). Avulsão é a saída completa do alvéolo (C e E trocadas). Os mais acometidos são os <b>incisivos centrais superiores</b> (D errada)."},
+e:"<b>A.</b> Dor à percussão sem mobilidade, sem deslocamento e sem sangramento = concussão. Subluxação tem mobilidade e sangramento sulcular (B). Avulsão é a saída completa (C e E trocadas). Os mais acometidos são os <b>centrais superiores</b> (D)."},
 
-{n:7,stem:"Úlcera persistente no lábio inferior há 1 mês; na palpação cervical, linfonodo aumentado, endurecido, indolor e pouco móvel. Assinale a correta:",
-o:["A palpação dos linfonodos submandibulares deve ser feita com a cabeça em hiperextensão, facilitando a identificação de estruturas profundas.",
-"Linfonodos aumentados, dolorosos, de consistência amolecida e móveis geralmente estão associados a processos inflamatórios ou infecciosos.",
+{n:"Questão 7",stem:"Úlcera persistente no lábio inferior há 1 mês; na palpação cervical, linfonodo aumentado, endurecido, indolor e pouco móvel.",
+o:["A palpação dos submandibulares deve ser feita com a cabeça em hiperextensão, facilitando a identificação de estruturas profundas.",
+"Linfonodos aumentados, dolorosos, amolecidos e móveis geralmente estão associados a processos inflamatórios ou infecciosos.",
 "Linfonodos endurecidos, indolores e aderidos são típicos de processos infecciosos agudos de origem odontogênica.",
-"Os linfonodos cervicais profundos são avaliados exclusivamente por inspeção, pois sua localização impossibilita a palpação."],a:1,
-e:"<b>B.</b> A palpação se faz com a cabeça <b>levemente fletida</b> para relaxar o ECM (A errada). Linfonodo duro, indolor e fixo sugere <b>malignidade</b>, não infecção aguda (C errada). Os profundos <b>são</b> palpáveis, deslocando o esternocleidomastóideo (D errada)."},
+"Os cervicais profundos são avaliados exclusivamente por inspeção, pois sua localização impossibilita a palpação."],a:1,
+e:"<b>B.</b> A palpação se faz com a cabeça <b>levemente fletida</b> (A). Linfonodo duro, indolor e fixo sugere <b>malignidade</b> (C). Os profundos <b>são</b> palpáveis, deslocando o esternocleidomastóideo (D)."},
 
-{n:8,stem:"Sobre epidemiologia e determinantes sociais do edentulismo no Brasil, assinale a correta:",
-o:["A perda dentária na população idosa brasileira está associada ao histórico de acesso limitado aos serviços, à predominância de práticas mutiladoras e às desigualdades socioeconômicas.",
-"O edentulismo é consequência inevitável do envelhecimento, decorrente de alterações fisiológicas próprias da idade.",
-"A doença periodontal é a única responsável pelo edentulismo em adultos e idosos, sem participação da cárie.",
-"A ampliação do acesso a serviços preventivos não interfere na redução das perdas, pois o edentulismo é determinado exclusivamente por fatores hereditários."],a:0,
-e:"<b>A.</b> O edentulismo não é fisiológico do envelhecimento (B errada); resulta de cárie <b>e</b> doença periodontal (C errada); e é fortemente reduzido pela ampliação do acesso preventivo — não é hereditário (D errada)."},
+{n:"Questão 8",stem:"Sobre epidemiologia e determinantes sociais do edentulismo no Brasil, assinale a correta:",
+o:["A perda dentária na população idosa está associada ao acesso historicamente limitado aos serviços, à predominância de práticas mutiladoras e às desigualdades socioeconômicas.",
+"O edentulismo é consequência inevitável do envelhecimento, por alterações fisiológicas próprias da idade.",
+"A doença periodontal é a única responsável pelo edentulismo, sem participação da cárie.",
+"A ampliação do acesso preventivo não interfere nas perdas, pois o edentulismo é determinado exclusivamente por fatores hereditários."],a:0,
+e:"<b>A.</b> O edentulismo não é fisiológico do envelhecimento (B); resulta de cárie <b>e</b> doença periodontal (C); e é fortemente reduzido pela ampliação do acesso — não é hereditário (D)."},
 
-{n:"1b",stem:"Complementar: uma lesão de cárie em esmalte deve ser considerada ATIVA quando apresenta:",
+{n:"Extra",stem:"Uma lesão de cárie em esmalte deve ser considerada ATIVA quando apresenta:",
 o:["Superfície lisa, brilhante e escurecida, fora de área de estagnação de placa.",
 "Superfície áspera, fosca, esbranquiçada, em área de estagnação de placa e com sangramento gengival à sondagem.",
-"Cavitação em dentina visível apenas na radiografia interproximal, independentemente da aparência clínica.",
+"Cavitação em dentina visível só na radiografia interproximal, independentemente da aparência clínica.",
 "Coloração marrom-escura homogênea com superfície dura à sondagem romba."],a:1,
-e:"<b>B.</b> Os critérios de atividade são localização em área de estagnação de placa, aspecto fosco/esbranquiçado, textura áspera, presença de biofilme e sangramento gengival à sondagem. Brilho, lisura e escurecimento indicam lesão <b>inativa</b> (A e D)."}
+e:"<b>B.</b> Atividade = localização em área de estagnação de placa, aspecto fosco, textura áspera, biofilme presente e sangramento à sondagem. Brilho, lisura e escurecimento indicam lesão <b>inativa</b> (A e D)."}
 ];
-let answered=0,correct=0;
+let ans=0,cor=0;
 const qd=document.getElementById('quiz');
-QS.forEach((q,qi)=>{
-  const d=document.createElement('div');d.className='q';
-  let h=`<div class="stem"><b>Questão ${q.n}.</b> ${q.stem}</div>`;
-  q.o.forEach((o,i)=>{h+=`<button class="opt" data-q="${qi}" data-i="${i}">${String.fromCharCode(97+i)}) ${o}</button>`});
-  h+=`<div class="fb" id="fb${qi}"></div>`;d.innerHTML=h;qd.appendChild(d);
-});
-qd.querySelectorAll('.opt').forEach(b=>{b.onclick=()=>{
-  const qi=+b.dataset.q,i=+b.dataset.i,q=QS[qi];
-  const grp=qd.querySelectorAll(`.opt[data-q="${qi}"]`);
-  if(grp[0].disabled)return;
-  grp.forEach((x,ix)=>{x.disabled=true;if(ix===q.a)x.classList.add('ok');});
-  if(i!==q.a)b.classList.add('no');else correct++;
-  answered++;
-  const fb=document.getElementById('fb'+qi);fb.className='fb show';
-  fb.innerHTML=(i===q.a?'✅ Correto. ':'❌ Resposta correta destacada. ')+q.e;
-  document.getElementById('score').textContent=`Simulado: ${answered} / ${QS.length} respondidas — ${correct} acertos`;
-}});
+QS.forEach((q,qi)=>{const d=document.createElement('div');d.className='q';
+let h=`<div class="n">${q.n}</div><div class="stem">${q.stem}</div>`;
+q.o.forEach((o,i)=>h+=`<button class="opt" data-q="${qi}" data-i="${i}"><b>${String.fromCharCode(97+i)})</b> ${o}</button>`);
+h+=`<div class="fb" id="fb${qi}"></div>`;d.innerHTML=h;qd.appendChild(d);});
+qd.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+const qi=+b.dataset.q,i=+b.dataset.i,q=QS[qi],g=qd.querySelectorAll(`.opt[data-q="${qi}"]`);
+if(g[0].disabled)return;
+g.forEach((x,ix)=>{x.disabled=true;if(ix===q.a)x.classList.add('ok')});
+if(i!==q.a)b.classList.add('no');else cor++;
+ans++;const fb=document.getElementById('fb'+qi);fb.className='fb show';
+fb.innerHTML=(i===q.a?'<b style="color:var(--ok)">✓ Correto.</b> ':'<b style="color:var(--hi)">✗ Resposta correta destacada.</b> ')+q.e;
+document.getElementById('bar').textContent=`Simulado · ${ans} de ${QS.length} respondidas — ${cor} acertos`;});
 
 /* ---------- CHECKLIST ---------- */
-const CHK=["Sei diferenciar lesão de cárie ativa e inativa","Sei a técnica correta de exame (profilaxia, luz, 5 s de ar)","Sei a hipótese da placa ecológica","Sei o gabarito e a lógica da associação da Q5","Sei a força de sondagem e o que define gengivite","Sei onde se palpa cada glândula salivar e cada músculo","Sei diferenciar linfonodo inflamatório de maligno","Sei diferenciar concussão, subluxação, luxações e avulsão","Sei a conduta na subluxação de decíduo e as orientações aos pais","Sei os 4 itens da resposta sobre câncer de boca","Sei os cuidados antes, durante e depois da radioterapia","Sei explicar o edentulismo pelos determinantes históricos e sociais","Sei duas medidas individuais e duas coletivas de prevenção"];
-const cw=document.getElementById('chk');
-CHK.forEach((c,i)=>{const d=document.createElement('label');d.className='chk';d.innerHTML=`<input type="checkbox"><span>${c}</span>`;cw.appendChild(d);});
+["Sei diferenciar os 6 tipos de trauma","Sei a conduta na subluxação de decíduo e as orientações aos pais","Sei os 4 itens da resposta sobre câncer de boca","Sei os cuidados antes, durante e depois da radioterapia","Sei 2 fatores comuns + 2 condutas individuais + 2 coletivas","Sei onde se palpa cada glândula e cada músculo","Sei diferenciar linfonodo inflamatório de maligno","Sei a força de sondagem e o que define gengivite","Sei diferenciar lesão de cárie ativa e inativa","Sei o gabarito da associação da Q5","Sei os 4 mitos sobre edentulismo"]
+.forEach(c=>{const l=document.createElement('label');l.className='chk';
+l.innerHTML=`<input type="checkbox"><span>${c}</span>`;document.getElementById('chk').appendChild(l);});
 </script>
 </body>
 </html>
